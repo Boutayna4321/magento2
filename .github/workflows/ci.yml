@@ -55,6 +55,8 @@ jobs:
           php-version: '8.2'
       - run: composer validate --no-check-publish --no-check-lock --no-interaction --working-dir=src
       - name: 'Composer security audit (informational: reports advisories in Magento dependencies)'
+        env:
+          COMPOSER_AUTH: '{"http-basic":{"repo.magento.com":{"username":"${{ secrets.MAGENTO_PUBLIC_KEY }}","password":"${{ secrets.MAGENTO_PRIVATE_KEY }}"}}}'
         run: composer audit --locked --no-interaction --working-dir=src
         continue-on-error: true
 
@@ -121,14 +123,12 @@ jobs:
         run: |
           dirs=$(find ../../../app/code/AlpineCommerce -type d -path '*/Test/Unit')
           ../../../vendor/bin/phpunit -c phpunit.xml.dist --log-junit build/junit.xml $dirs
-      # Informational only: phpstan.neon is kept out of the repository and the
-      # bitexpert/phpstan-magento extension is not installed yet, so most findings are
-      # false positives (factories, __() phrases, AbstractModel types).
-      - name: Static analysis (PHPStan, informational)
+      # Level 5 with the Magento extension (factories, magic getters). Errors that predate the
+      # analysis are in phpstan-baseline.neon; a new error fails the build.
+      - name: Static analysis (PHPStan level 5)
         if: steps.creds.outputs.has_keys == 'true'
         working-directory: src
-        run: vendor/bin/phpstan analyse app/code/AlpineCommerce --level=5 --no-progress --memory-limit=1G
-        continue-on-error: true
+        run: vendor/bin/phpstan analyse -c phpstan.dist.neon --no-progress --memory-limit=1G
       - name: Upload test results
         if: always() && steps.creds.outputs.has_keys == 'true'
         uses: actions/upload-artifact@v4

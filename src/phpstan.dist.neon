@@ -1,0 +1,18 @@
+# Static analysis run by CI. Errors that predate the analysis are listed in phpstan-baseline.neon;
+# any new error fails the build. Fix an error, then regenerate the baseline:
+#   vendor/bin/phpstan analyse -c phpstan.dist.neon --generate-baseline phpstan-baseline.neon
+includes:
+    - vendor/bitexpert/phpstan-magento/extension.neon
+    - phpstan-baseline.neon
+
+parameters:
+    level: 5
+    tmpDir: var/phpstan
+    paths:
+        - app/code/AlpineCommerce
+    excludePaths:
+        - app/code/AlpineCommerce/*/Test/*
+        - app/code/AlpineCommerce/Test (?)
+        - app/code/AlpineCommerce/HealthCheck (?)
+    magento:
+        magentoRoot: .

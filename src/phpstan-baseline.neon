@@ -1,0 +1,1911 @@
+parameters:
+	ignoreErrors:
+		-
+			message: "#^Property AlpineCommerce\\\\AutoInvoice\\\\Block\\\\Adminhtml\\\\Index\\:\\:\\$orderCollectionFactory is never read, only written\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/AutoInvoice/Block/Adminhtml/Index.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\AutoInvoice\\\\Controller\\\\Adminhtml\\\\Invoice\\\\Index\\:\\:execute\\(\\) should return Magento\\\\Backend\\\\Model\\\\View\\\\Result\\\\Page but returns Magento\\\\Framework\\\\View\\\\Result\\\\Page\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/AutoInvoice/Controller/Adminhtml/Invoice/Index.php
+
+		-
+			message: "#^Parameter \\#1 \\$prefix of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:prepend\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/AutoInvoice/Controller/Adminhtml/Invoice/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:addStatusHistoryComment\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/AutoInvoice/Observer/AutoInvoice.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:canInvoice\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/AutoInvoice/Observer/AutoInvoice.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderPaymentInterface\\:\\:getMethodInstance\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/AutoInvoice/Observer/AutoInvoice.php
+
+		-
+			message: "#^Parameter \\#1 \\$order of method AlpineCommerce\\\\AutoInvoice\\\\Model\\\\InvoicePersister\\:\\:persist\\(\\) expects Magento\\\\Sales\\\\Model\\\\Order, Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/AutoInvoice/Observer/AutoInvoice.php
+
+		-
+			message: "#^Parameter \\#1 \\$order of method Magento\\\\Sales\\\\Model\\\\Service\\\\InvoiceService\\:\\:prepareInvoice\\(\\) expects Magento\\\\Sales\\\\Model\\\\Order, Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/AutoInvoice/Observer/AutoInvoice.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:addStatusHistoryComment\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/AutoInvoice/Service/InvoiceAutomationService.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:canInvoice\\(\\)\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/AutoInvoice/Service/InvoiceAutomationService.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:getAllItems\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/AutoInvoice/Service/InvoiceAutomationService.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderPaymentInterface\\:\\:getMethodInstance\\(\\)\\.$#"
+			count: 3
+			path: app/code/AlpineCommerce/AutoInvoice/Service/InvoiceAutomationService.php
+
+		-
+			message: "#^Parameter \\#1 \\$order of method AlpineCommerce\\\\AutoInvoice\\\\Model\\\\InvoicePersister\\:\\:persist\\(\\) expects Magento\\\\Sales\\\\Model\\\\Order, Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/AutoInvoice/Service/InvoiceAutomationService.php
+
+		-
+			message: "#^Parameter \\#1 \\$order of method Magento\\\\Sales\\\\Model\\\\Service\\\\InvoiceService\\:\\:prepareInvoice\\(\\) expects Magento\\\\Sales\\\\Model\\\\Order, Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/AutoInvoice/Service/InvoiceAutomationService.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:addBreadcrumb\\(\\)\\.$#"
+			count: 3
+			path: app/code/AlpineCommerce/Blog/Controller/Adminhtml/Category/AbstractAction.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Controller/Adminhtml/Category/AbstractAction.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/Blog/Controller/Adminhtml/Category/Delete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Controller/Adminhtml/Category/Delete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Controller/Adminhtml/Category/Edit.php
+
+		-
+			message: "#^Call to an undefined method AlpineCommerce\\\\Blog\\\\Api\\\\Data\\\\BlogCategoryInterface\\:\\:setData\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Controller/Adminhtml/Category/Save.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\App\\\\RequestInterface\\:\\:getPostValue\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Controller/Adminhtml/Category/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/Blog/Controller/Adminhtml/Category/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Controller/Adminhtml/Category/Save.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:addBreadcrumb\\(\\)\\.$#"
+			count: 3
+			path: app/code/AlpineCommerce/Blog/Controller/Adminhtml/Post/AbstractAction.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Controller/Adminhtml/Post/AbstractAction.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/Blog/Controller/Adminhtml/Post/Delete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Controller/Adminhtml/Post/Delete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Controller/Adminhtml/Post/Edit.php
+
+		-
+			message: "#^Call to an undefined method AlpineCommerce\\\\Blog\\\\Api\\\\Data\\\\BlogPostInterface\\:\\:setData\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Controller/Adminhtml/Post/Save.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\App\\\\RequestInterface\\:\\:getPostValue\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Controller/Adminhtml/Post/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/Blog/Controller/Adminhtml/Post/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Controller/Adminhtml/Post/Save.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\Controller\\\\ResultInterface\\:\\:getConfig\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Controller/Index/Index.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\Blog\\\\Controller\\\\Index\\\\Index\\:\\:execute\\(\\) should return Magento\\\\Framework\\\\View\\\\Result\\\\Page but returns Magento\\\\Framework\\\\Controller\\\\ResultInterface\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Controller/Index/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\Controller\\\\ResultInterface\\:\\:forward\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Controller/Index/View.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\Controller\\\\ResultInterface\\:\\:getConfig\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Controller/Index/View.php
+
+		-
+			message: "#^Collections should be used directly via factory, not via AlpineCommerce\\\\Blog\\\\Model\\\\BlogCategory\\:\\:getCollection\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Model/BlogCategoryRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$items of method AlpineCommerce\\\\Blog\\\\Api\\\\Data\\\\BlogCategorySearchResultsInterface\\:\\:setItems\\(\\) expects array\\<AlpineCommerce\\\\Blog\\\\Api\\\\Data\\\\BlogCategoryInterface\\>, array\\<Magento\\\\Framework\\\\DataObject\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Model/BlogCategoryRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:delete\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\Blog\\\\Api\\\\Data\\\\BlogCategoryInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Model/BlogCategoryRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:load\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\Blog\\\\Api\\\\Data\\\\BlogCategoryInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Model/BlogCategoryRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:save\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\Blog\\\\Api\\\\Data\\\\BlogCategoryInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Model/BlogCategoryRepository.php
+
+		-
+			message: "#^Collections should be used directly via factory, not via AlpineCommerce\\\\Blog\\\\Model\\\\BlogPost\\:\\:getCollection\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Model/BlogPostRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$items of method AlpineCommerce\\\\Blog\\\\Api\\\\Data\\\\BlogPostSearchResultsInterface\\:\\:setItems\\(\\) expects array\\<AlpineCommerce\\\\Blog\\\\Api\\\\Data\\\\BlogPostInterface\\>, array\\<Magento\\\\Framework\\\\DataObject\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Model/BlogPostRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:delete\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\Blog\\\\Api\\\\Data\\\\BlogPostInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Model/BlogPostRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:load\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\Blog\\\\Api\\\\Data\\\\BlogPostInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Model/BlogPostRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:save\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\Blog\\\\Api\\\\Data\\\\BlogPostInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Model/BlogPostRepository.php
+
+		-
+			message: "#^Parameter \\#2 \\$condition of method Magento\\\\Framework\\\\Data\\\\Collection\\\\AbstractDb\\:\\:addFieldToFilter\\(\\) expects array\\|string\\|null, int\\<min, \\-1\\>\\|int\\<1, max\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Ui/DataProvider/CategoryFormDataProvider.php
+
+		-
+			message: "#^Parameter \\#2 \\$condition of method Magento\\\\Framework\\\\Data\\\\Collection\\\\AbstractDb\\:\\:addFieldToFilter\\(\\) expects array\\|string\\|null, int\\<min, \\-1\\>\\|int\\<1, max\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Blog/Ui/DataProvider/PostFormDataProvider.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:addBreadcrumb\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/CreditMemo/Controller/Adminhtml/Creditmemo/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/CreditMemo/Controller/Adminhtml/Creditmemo/Index.php
+
+		-
+			message: "#^Parameter \\#1 \\$prefix of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:prepend\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/CreditMemo/Controller/Adminhtml/Creditmemo/Index.php
+
+		-
+			message: "#^Property AlpineCommerce\\\\CreditMemo\\\\Controller\\\\Adminhtml\\\\Creditmemo\\\\Index\\:\\:\\$context is never read, only written\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/CreditMemo/Controller/Adminhtml/Creditmemo/Index.php
+
+		-
+			message: "#^Property AlpineCommerce\\\\CreditMemo\\\\Controller\\\\Adminhtml\\\\Creditmemo\\\\Index\\:\\:\\$creditmemoCollectionFactory is never read, only written\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/CreditMemo/Controller/Adminhtml/Creditmemo/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderPaymentInterface\\:\\:getMethodInstance\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/CreditMemo/Plugin/OrderCancelPlugin.php
+
+		-
+			message: "#^Use service contracts to persist entities in favour of Magento\\\\Sales\\\\Model\\\\Order\\\\Creditmemo\\:\\:save\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/CreditMemo/Plugin/OrderCancelPlugin.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:canCreditmemo\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/CreditMemo/Service/CreditMemoService.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:getAllItems\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/CreditMemo/Service/CreditMemoService.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderPaymentInterface\\:\\:getMethodInstance\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/CreditMemo/Service/CreditMemoService.php
+
+		-
+			message: "#^Parameter \\#1 \\$order of method Magento\\\\Sales\\\\Model\\\\Order\\\\CreditmemoFactory\\:\\:createByOrder\\(\\) expects Magento\\\\Sales\\\\Model\\\\Order, Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/CreditMemo/Service/CreditMemoService.php
+
+		-
+			message: "#^Use service contracts to persist entities in favour of Magento\\\\Sales\\\\Model\\\\Order\\\\Creditmemo\\:\\:save\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/CreditMemo/Service/CreditMemoService.php
+
+		-
+			message: "#^Method Magento\\\\Framework\\\\DB\\\\Select\\:\\:order\\(\\) invoked with 2 parameters, 1 required\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/CustomerCare/Model/CustomerCare.php
+
+		-
+			message: "#^Negated boolean expression is always false\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/CustomerCare/Plugin/Order/AfterPlace.php
+
+		-
+			message: "#^Return type \\(void\\) of method AlpineCommerce\\\\CustomerCare\\\\Setup\\\\Patch\\\\Data\\\\AddCustomerCareAttributes\\:\\:apply\\(\\) should be compatible with return type \\(\\$this\\(Magento\\\\Framework\\\\Setup\\\\Patch\\\\PatchInterface\\)\\) of method Magento\\\\Framework\\\\Setup\\\\Patch\\\\PatchInterface\\:\\:apply\\(\\)$#"
+			count: 2
+			path: app/code/AlpineCommerce/CustomerCare/Setup/Patch/Data/AddCustomerCareAttributes.php
+
+		-
+			message: "#^Return type \\(void\\) of method AlpineCommerce\\\\CustomerCare\\\\Setup\\\\Patch\\\\Data\\\\AddCustomerCareAttributesToSet\\:\\:apply\\(\\) should be compatible with return type \\(\\$this\\(Magento\\\\Framework\\\\Setup\\\\Patch\\\\PatchInterface\\)\\) of method Magento\\\\Framework\\\\Setup\\\\Patch\\\\PatchInterface\\:\\:apply\\(\\)$#"
+			count: 2
+			path: app/code/AlpineCommerce/CustomerCare/Setup/Patch/Data/AddCustomerCareAttributesToSet.php
+
+		-
+			message: "#^Return type \\(void\\) of method AlpineCommerce\\\\CustomerCare\\\\Setup\\\\Patch\\\\Data\\\\AddCustomerCareFormAssignments\\:\\:apply\\(\\) should be compatible with return type \\(\\$this\\(Magento\\\\Framework\\\\Setup\\\\Patch\\\\PatchInterface\\)\\) of method Magento\\\\Framework\\\\Setup\\\\Patch\\\\PatchInterface\\:\\:apply\\(\\)$#"
+			count: 2
+			path: app/code/AlpineCommerce/CustomerCare/Setup/Patch/Data/AddCustomerCareFormAssignments.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/EuVat/Controller/Adminhtml/Validation/Index.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\EuVat\\\\Controller\\\\Adminhtml\\\\Validation\\\\Index\\:\\:execute\\(\\) should return Magento\\\\Backend\\\\Model\\\\View\\\\Result\\\\Page but returns Magento\\\\Framework\\\\View\\\\Result\\\\Page\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/EuVat/Controller/Adminhtml/Validation/Index.php
+
+		-
+			message: "#^Parameter \\#1 \\$prefix of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:prepend\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/EuVat/Controller/Adminhtml/Validation/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\App\\\\RequestInterface\\:\\:getPostValue\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/EuVat/Controller/Adminhtml/Validation/Validate.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/EuVat/Controller/Adminhtml/Validation/Validate.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/EuVat/Controller/Adminhtml/Validation/Validate.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/EuVat/Controller/Adminhtml/Validation/Validate.php
+
+		-
+			message: "#^Parameter \\#1 \\$prefix of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:prepend\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/EuVat/Controller/Adminhtml/Validation/Validate.php
+
+		-
+			message: "#^Collections should be used directly via factory, not via AlpineCommerce\\\\EuVat\\\\Model\\\\VatValidation\\:\\:getCollection\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/EuVat/Model/VatValidationRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$items of method Magento\\\\Framework\\\\Api\\\\SearchResultsInterface\\:\\:setItems\\(\\) expects array\\<Magento\\\\Framework\\\\Api\\\\ExtensibleDataInterface\\>, array\\<Magento\\\\Framework\\\\DataObject\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/EuVat/Model/VatValidationRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:delete\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\EuVat\\\\Api\\\\Data\\\\VatValidationInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/EuVat/Model/VatValidationRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:save\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\EuVat\\\\Api\\\\Data\\\\VatValidationInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/EuVat/Model/VatValidationRepository.php
+
+		-
+			message: "#^Collections should be used directly via factory, not via AlpineCommerce\\\\EuVat\\\\Model\\\\VatValidation\\:\\:getCollection\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/EuVat/Model/VatValidationService.php
+
+		-
+			message: "#^Left side of && is always true\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/EuVat/Model/VatValidationService.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\EuVat\\\\Model\\\\VatValidationService\\:\\:getByCountryAndNumber\\(\\) should return AlpineCommerce\\\\EuVat\\\\Api\\\\Data\\\\VatValidationInterface\\|null but returns Magento\\\\Framework\\\\DataObject\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/EuVat/Model/VatValidationService.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/Faq/Controller/Adminhtml/Faq/Delete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Controller/Adminhtml/Faq/Delete.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:addBreadcrumb\\(\\)\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/Faq/Controller/Adminhtml/Faq/Edit.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Controller/Adminhtml/Faq/Edit.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Controller/Adminhtml/Faq/Edit.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:addBreadcrumb\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Controller/Adminhtml/Faq/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Controller/Adminhtml/Faq/Index.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\Faq\\\\Controller\\\\Adminhtml\\\\Faq\\\\Index\\:\\:execute\\(\\) should return Magento\\\\Backend\\\\Model\\\\View\\\\Result\\\\Page but returns Magento\\\\Framework\\\\View\\\\Result\\\\Page\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Controller/Adminhtml/Faq/Index.php
+
+		-
+			message: "#^Parameter \\#1 \\$prefix of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:prepend\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Controller/Adminhtml/Faq/Index.php
+
+		-
+			message: "#^Call to an undefined method AlpineCommerce\\\\Faq\\\\Api\\\\Data\\\\FaqInterface\\:\\:setData\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Controller/Adminhtml/Faq/Save.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\App\\\\RequestInterface\\:\\:getPostValue\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Controller/Adminhtml/Faq/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/Faq/Controller/Adminhtml/Faq/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Controller/Adminhtml/Faq/Save.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\Controller\\\\ResultInterface\\:\\:getConfig\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Controller/Index/Index.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\Faq\\\\Controller\\\\Index\\\\Index\\:\\:execute\\(\\) should return Magento\\\\Framework\\\\View\\\\Result\\\\Page but returns Magento\\\\Framework\\\\Controller\\\\ResultInterface\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Controller/Index/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\Controller\\\\ResultInterface\\:\\:forward\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Controller/Index/View.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\Controller\\\\ResultInterface\\:\\:getConfig\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Controller/Index/View.php
+
+		-
+			message: "#^Collections should be used directly via factory, not via AlpineCommerce\\\\Faq\\\\Model\\\\Faq\\:\\:getCollection\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Model/FaqRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$items of method AlpineCommerce\\\\Faq\\\\Api\\\\Data\\\\FaqSearchResultsInterface\\:\\:setItems\\(\\) expects array\\<AlpineCommerce\\\\Faq\\\\Api\\\\Data\\\\FaqInterface\\>, array\\<Magento\\\\Framework\\\\DataObject\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Model/FaqRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:delete\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\Faq\\\\Api\\\\Data\\\\FaqInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Model/FaqRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:load\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\Faq\\\\Api\\\\Data\\\\FaqInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Model/FaqRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:save\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\Faq\\\\Api\\\\Data\\\\FaqInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Model/FaqRepository.php
+
+		-
+			message: "#^Parameter \\#2 \\$condition of method Magento\\\\Framework\\\\Data\\\\Collection\\\\AbstractDb\\:\\:addFieldToFilter\\(\\) expects array\\|string\\|null, int\\<min, \\-1\\>\\|int\\<1, max\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Faq/Ui/DataProvider/FaqFormDataProvider.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\Controller\\\\ResultInterface\\:\\:setData\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Gdpr/Controller/Adminhtml/ConsentLog/Export.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Gdpr/Controller/Adminhtml/ConsentLog/Index.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\Gdpr\\\\Controller\\\\Adminhtml\\\\ConsentLog\\\\Index\\:\\:execute\\(\\) should return Magento\\\\Backend\\\\Model\\\\View\\\\Result\\\\Page but returns Magento\\\\Framework\\\\View\\\\Result\\\\Page\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Gdpr/Controller/Adminhtml/ConsentLog/Index.php
+
+		-
+			message: "#^Parameter \\#1 \\$prefix of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:prepend\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Gdpr/Controller/Adminhtml/ConsentLog/Index.php
+
+		-
+			message: "#^Collections should be used directly via factory, not via AlpineCommerce\\\\Gdpr\\\\Model\\\\ConsentLog\\:\\:getCollection\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/Gdpr/Model/ConsentLogRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$items of method Magento\\\\Framework\\\\Api\\\\Search\\\\SearchResultInterface\\:\\:setItems\\(\\) expects array\\<Magento\\\\Framework\\\\Api\\\\Search\\\\DocumentInterface\\>\\|null, array\\<Magento\\\\Framework\\\\DataObject\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Gdpr/Model/ConsentLogRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:load\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\Gdpr\\\\Api\\\\Data\\\\ConsentLogInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Gdpr/Model/ConsentLogRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:save\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\Gdpr\\\\Api\\\\Data\\\\ConsentLogInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Gdpr/Model/ConsentLogRepository.php
+
+		-
+			message: "#^Collections should be used directly via factory, not via AlpineCommerce\\\\Gdpr\\\\Model\\\\ConsentLog\\:\\:getCollection\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/Gdpr/Model/ConsentManagement.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\Gdpr\\\\Model\\\\ConsentManagement\\:\\:getHistory\\(\\) should return array\\<string, mixed\\> but returns array\\<int\\<0, max\\>, array\\<string, mixed\\>\\>\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Gdpr/Model/ConsentManagement.php
+
+		-
+			message: "#^Parameter \\#2 \\$condition of method Magento\\\\Framework\\\\Data\\\\Collection\\\\AbstractDb\\:\\:addFieldToFilter\\(\\) expects array\\|string\\|null, int given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Gdpr/Model/ConsentManagement.php
+
+		-
+			message: "#^Parameter \\#1 \\$dob of method Magento\\\\Customer\\\\Api\\\\Data\\\\CustomerInterface\\:\\:setDob\\(\\) expects string, null given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Gdpr/Model/GdprDeleteService.php
+
+		-
+			message: "#^Parameter \\#1 \\$taxvat of method Magento\\\\Customer\\\\Api\\\\Data\\\\CustomerInterface\\:\\:setTaxvat\\(\\) expects string, null given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Gdpr/Model/GdprDeleteService.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\HomePage\\\\Model\\\\ProductSource\\\\Bestsellers\\:\\:getProducts\\(\\) should return array\\<Magento\\\\Catalog\\\\Api\\\\Data\\\\ProductInterface\\> but returns array\\<int, Magento\\\\Framework\\\\DataObject\\>\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/HomePage/Model/ProductSource/Bestsellers.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\HomePage\\\\Model\\\\ProductSource\\\\CategoryProducts\\:\\:getProducts\\(\\) should return array\\<Magento\\\\Catalog\\\\Api\\\\Data\\\\ProductInterface\\> but returns array\\<int, Magento\\\\Framework\\\\DataObject\\>\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/HomePage/Model/ProductSource/CategoryProducts.php
+
+		-
+			message: "#^Parameter \\#1 \\$collection of method Magento\\\\CatalogInventory\\\\Helper\\\\Stock\\:\\:addInStockFilterToCollection\\(\\) expects Magento\\\\Catalog\\\\Model\\\\ResourceModel\\\\Product\\\\Link\\\\Product\\\\Collection, Magento\\\\Catalog\\\\Model\\\\ResourceModel\\\\Product\\\\Collection given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/HomePage/Model/ProductSource/ListingCollection.php
+
+		-
+			message: "#^Parameter \\#2 \\$condition of method Magento\\\\Catalog\\\\Model\\\\ResourceModel\\\\Product\\\\Collection\\:\\:addAttributeToFilter\\(\\) expects array\\|null, int given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/HomePage/Model/ProductSource/ListingCollection.php
+
+		-
+			message: "#^Strict comparison using \\=\\=\\= between string and false will always evaluate to false\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/HomePage/Setup/Patch/Data/AddDemoBlogPosts.php
+
+		-
+			message: "#^Parameter \\#1 \\$date of method Magento\\\\Framework\\\\Stdlib\\\\DateTime\\\\TimezoneInterface\\:\\:formatDate\\(\\) expects DateTime\\|null, string given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/HomePage/ViewModel/Journal.php
+
+		-
+			message: "#^Parameter \\#2 \\$callback of function array_filter expects \\(callable\\(string\\)\\: bool\\)\\|null, 'strlen' given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/HomePage/ViewModel/StoreFinder.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Store\\\\Api\\\\Data\\\\StoreInterface\\:\\:getConfig\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Hreflang/Block/Hreflang.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Hreflang/Controller/Adminhtml/Settings/Index.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\Hreflang\\\\Controller\\\\Adminhtml\\\\Settings\\\\Index\\:\\:execute\\(\\) should return Magento\\\\Backend\\\\Model\\\\View\\\\Result\\\\Page but returns Magento\\\\Framework\\\\View\\\\Result\\\\Page\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Hreflang/Controller/Adminhtml/Settings/Index.php
+
+		-
+			message: "#^Parameter \\#1 \\$prefix of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:prepend\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Hreflang/Controller/Adminhtml/Settings/Index.php
+
+		-
+			message: "#^Property AlpineCommerce\\\\Hreflang\\\\Controller\\\\Adminhtml\\\\Settings\\\\Index\\:\\:\\$scopeConfig is never read, only written\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Hreflang/Controller/Adminhtml/Settings/Index.php
+
+		-
+			message: "#^Property AlpineCommerce\\\\Hreflang\\\\Controller\\\\Adminhtml\\\\Settings\\\\Index\\:\\:\\$storeManager is never read, only written\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Hreflang/Controller/Adminhtml/Settings/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:addBreadcrumb\\(\\)\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/LegalPages/Controller/Adminhtml/Page/AbstractAction.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LegalPages/Controller/Adminhtml/Page/AbstractAction.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/LegalPages/Controller/Adminhtml/Page/Delete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LegalPages/Controller/Adminhtml/Page/Delete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LegalPages/Controller/Adminhtml/Page/Edit.php
+
+		-
+			message: "#^Call to an undefined method AlpineCommerce\\\\LegalPages\\\\Api\\\\Data\\\\LegalPageInterface\\:\\:setData\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LegalPages/Controller/Adminhtml/Page/Save.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\App\\\\RequestInterface\\:\\:getPostValue\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LegalPages/Controller/Adminhtml/Page/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/LegalPages/Controller/Adminhtml/Page/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LegalPages/Controller/Adminhtml/Page/Save.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\Controller\\\\ResultInterface\\:\\:getConfig\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LegalPages/Controller/Index/Index.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\LegalPages\\\\Controller\\\\Index\\\\Index\\:\\:execute\\(\\) should return Magento\\\\Framework\\\\View\\\\Result\\\\Page but returns Magento\\\\Framework\\\\Controller\\\\ResultInterface\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LegalPages/Controller/Index/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\Controller\\\\ResultInterface\\:\\:forward\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LegalPages/Controller/Index/View.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\Controller\\\\ResultInterface\\:\\:getConfig\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LegalPages/Controller/Index/View.php
+
+		-
+			message: "#^Collections should be used directly via factory, not via AlpineCommerce\\\\LegalPages\\\\Model\\\\LegalPage\\:\\:getCollection\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/LegalPages/Model/LegalPageRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$items of method AlpineCommerce\\\\LegalPages\\\\Api\\\\Data\\\\LegalPageSearchResultsInterface\\:\\:setItems\\(\\) expects array\\<AlpineCommerce\\\\LegalPages\\\\Api\\\\Data\\\\LegalPageInterface\\>, array\\<Magento\\\\Framework\\\\DataObject\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LegalPages/Model/LegalPageRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:delete\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\LegalPages\\\\Api\\\\Data\\\\LegalPageInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LegalPages/Model/LegalPageRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:load\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\LegalPages\\\\Api\\\\Data\\\\LegalPageInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LegalPages/Model/LegalPageRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:save\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\LegalPages\\\\Api\\\\Data\\\\LegalPageInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LegalPages/Model/LegalPageRepository.php
+
+		-
+			message: "#^Parameter \\#2 \\$condition of method Magento\\\\Framework\\\\Data\\\\Collection\\\\AbstractDb\\:\\:addFieldToFilter\\(\\) expects array\\|string\\|null, int\\<min, \\-1\\>\\|int\\<1, max\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LegalPages/Ui/DataProvider/FormDataProvider.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LoyaltyProgram/Controller/Adminhtml/Balance/Index.php
+
+		-
+			message: "#^Parameter \\#1 \\$prefix of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:prepend\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LoyaltyProgram/Controller/Adminhtml/Balance/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:addBreadcrumb\\(\\)\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/LoyaltyProgram/Controller/Adminhtml/Balance/View.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LoyaltyProgram/Controller/Adminhtml/Balance/View.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/LoyaltyProgram/Controller/Adminhtml/Balance/View.php
+
+		-
+			message: "#^Parameter \\#1 \\$prefix of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:prepend\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/LoyaltyProgram/Controller/Adminhtml/Balance/View.php
+
+		-
+			message: "#^Constant BP not found\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LoyaltyProgram/Logger/Handler/Loyalty.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Quote\\\\Api\\\\Data\\\\CartInterface\\:\\:collectTotals\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LoyaltyProgram/Model/Checkout/LoyaltyCartManagement.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Quote\\\\Api\\\\Data\\\\CartInterface\\:\\:getCustomerId\\(\\)\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/LoyaltyProgram/Model/Checkout/LoyaltyCartManagement.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Quote\\\\Api\\\\Data\\\\CartInterface\\:\\:setData\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LoyaltyProgram/Model/Checkout/LoyaltyCartManagement.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Quote\\\\Api\\\\Data\\\\CartInterface\\:\\:setTotalsCollectedFlag\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LoyaltyProgram/Model/Checkout/LoyaltyCartManagement.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:save\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\LoyaltyProgram\\\\Api\\\\Data\\\\LoyaltyBalanceInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LoyaltyProgram/Model/LoyaltyBalanceRepository.php
+
+		-
+			message: "#^Return type \\(Magento\\\\Framework\\\\Phrase\\) of method AlpineCommerce\\\\LoyaltyProgram\\\\Model\\\\Total\\\\Quote\\\\LoyaltyDiscount\\:\\:getLabel\\(\\) should be compatible with return type \\(string\\) of method Magento\\\\Quote\\\\Model\\\\Quote\\\\Address\\\\Total\\\\AbstractTotal\\:\\:getLabel\\(\\)$#"
+			count: 1
+			path: app/code/AlpineCommerce/LoyaltyProgram/Model/Total/Quote/LoyaltyDiscount.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\InvoiceInterface\\:\\:getOrder\\(\\)\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/LoyaltyProgram/Plugin/Invoice/AfterSave.php
+
+		-
+			message: "#^Negated boolean expression is always false\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LoyaltyProgram/Plugin/Invoice/AfterSave.php
+
+		-
+			message: "#^Parameter \\#2 \\$condition of method Magento\\\\Framework\\\\Data\\\\Collection\\\\AbstractDb\\:\\:addFieldToFilter\\(\\) expects array\\|string\\|null, int given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LoyaltyProgram/Plugin/Invoice/AfterSave.php
+
+		-
+			message: "#^Negated boolean expression is always false\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LoyaltyProgram/Plugin/LoyaltyIncentive.php
+
+		-
+			message: "#^Parameter \\#1 \\$data of method Magento\\\\Framework\\\\View\\\\Element\\\\AbstractBlock\\:\\:escapeHtml\\(\\) expects array\\|string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LoyaltyProgram/Plugin/LoyaltyIncentive.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Quote\\\\Api\\\\Data\\\\CartInterface\\:\\:getData\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LoyaltyProgram/Plugin/Order/AfterSave.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:getId\\(\\)\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/LoyaltyProgram/Plugin/Order/AfterSave.php
+
+		-
+			message: "#^Negated boolean expression is always false\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LoyaltyProgram/Plugin/Order/AfterSave.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\Collection\\\\AbstractCollection\\:\\:addCustomerFilter\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/LoyaltyProgram/Ui/DataProvider/OrderPoints/Listing.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:addBreadcrumb\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/PartialInvoice/Controller/Adminhtml/Partialinvoice/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/PartialInvoice/Controller/Adminhtml/Partialinvoice/Index.php
+
+		-
+			message: "#^Parameter \\#1 \\$prefix of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:prepend\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/PartialInvoice/Controller/Adminhtml/Partialinvoice/Index.php
+
+		-
+			message: "#^Property AlpineCommerce\\\\PartialInvoice\\\\Controller\\\\Adminhtml\\\\Partialinvoice\\\\Index\\:\\:\\$context is never read, only written\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/PartialInvoice/Controller/Adminhtml/Partialinvoice/Index.php
+
+		-
+			message: "#^Property AlpineCommerce\\\\PartialInvoice\\\\Controller\\\\Adminhtml\\\\Partialinvoice\\\\Index\\:\\:\\$invoiceCollectionFactory is never read, only written\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/PartialInvoice/Controller/Adminhtml/Partialinvoice/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:addStatusHistoryComment\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/PartialInvoice/Observer/AutoPartialInvoice.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:canInvoice\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/PartialInvoice/Observer/AutoPartialInvoice.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:getAllItems\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/PartialInvoice/Observer/AutoPartialInvoice.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:save\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/PartialInvoice/Observer/AutoPartialInvoice.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderPaymentInterface\\:\\:getMethodInstance\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/PartialInvoice/Observer/AutoPartialInvoice.php
+
+		-
+			message: "#^Parameter \\#1 \\$order of method Magento\\\\Sales\\\\Model\\\\Service\\\\InvoiceService\\:\\:prepareInvoice\\(\\) expects Magento\\\\Sales\\\\Model\\\\Order, Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/PartialInvoice/Observer/AutoPartialInvoice.php
+
+		-
+			message: "#^Use service contracts to persist entities in favour of Magento\\\\Sales\\\\Model\\\\Order\\\\Invoice\\:\\:save\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/PartialInvoice/Observer/AutoPartialInvoice.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:addStatusHistoryComment\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/PartialInvoice/Service/PartialInvoiceService.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:canInvoice\\(\\)\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/PartialInvoice/Service/PartialInvoiceService.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:getAllItems\\(\\)\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/PartialInvoice/Service/PartialInvoiceService.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:save\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/PartialInvoice/Service/PartialInvoiceService.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderPaymentInterface\\:\\:getMethodInstance\\(\\)\\.$#"
+			count: 3
+			path: app/code/AlpineCommerce/PartialInvoice/Service/PartialInvoiceService.php
+
+		-
+			message: "#^Parameter \\#1 \\$order of method Magento\\\\Sales\\\\Model\\\\Service\\\\InvoiceService\\:\\:prepareInvoice\\(\\) expects Magento\\\\Sales\\\\Model\\\\Order, Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/PartialInvoice/Service/PartialInvoiceService.php
+
+		-
+			message: "#^Use service contracts to persist entities in favour of Magento\\\\Sales\\\\Model\\\\Order\\\\Invoice\\:\\:save\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/PartialInvoice/Service/PartialInvoiceService.php
+
+		-
+			message: "#^PHPDoc tag @return with type AlpineCommerce\\\\ProductLabels\\\\Api\\\\Data\\\\ProductLabelExtensionInterface\\|null is not subtype of native type AlpineCommerce\\\\ProductLabels\\\\Api\\\\Data\\\\ProductLabelExtensionInterface\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Api/Data/ProductLabelInterface.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\ProductLabels\\\\Block\\\\Adminhtml\\\\Label\\\\Edit\\:\\:getHeaderText\\(\\) should return string but returns Magento\\\\Framework\\\\Phrase\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Block/Adminhtml/Label/Edit.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\App\\\\RequestInterface\\:\\:getPost\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Block/Adminhtml/Label/Edit/Tab/Products.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\Collection\\\\AbstractCollection\\:\\:addAttributeToSelect\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Block/Adminhtml/Label/Edit/Tab/Products.php
+
+		-
+			message: "#^Collections should be used directly via factory, not via Magento\\\\Catalog\\\\Model\\\\Product\\:\\:getCollection\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Block/Adminhtml/Label/Edit/Tab/Products.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/ProductLabels/Controller/Adminhtml/Label/Delete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Controller/Adminhtml/Label/Delete.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:addBreadcrumb\\(\\)\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/ProductLabels/Controller/Adminhtml/Label/Edit.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Controller/Adminhtml/Label/Edit.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Controller/Adminhtml/Label/Edit.php
+
+		-
+			message: "#^Parameter \\#1 \\$prefix of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:prepend\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Controller/Adminhtml/Label/Edit.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:addBreadcrumb\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Controller/Adminhtml/Label/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Controller/Adminhtml/Label/Index.php
+
+		-
+			message: "#^Parameter \\#1 \\$prefix of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:prepend\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Controller/Adminhtml/Label/Index.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/ProductLabels/Controller/Adminhtml/Label/MassDelete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Controller/Adminhtml/Label/MassDelete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/ProductLabels/Controller/Adminhtml/Label/MassStatus.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Controller/Adminhtml/Label/MassStatus.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\App\\\\RequestInterface\\:\\:getPostValue\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Controller/Adminhtml/Label/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Controller/Adminhtml/Label/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Controller/Adminhtml/Label/Save.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\ProductLabels\\\\Model\\\\ProductLabel\\:\\:getExtensionAttributes\\(\\) should return AlpineCommerce\\\\ProductLabels\\\\Api\\\\Data\\\\ProductLabelExtensionInterface but returns Magento\\\\Framework\\\\Api\\\\ExtensionAttributesInterface\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Model/ProductLabel.php
+
+		-
+			message: "#^Collections should be used directly via factory, not via AlpineCommerce\\\\ProductLabels\\\\Model\\\\ProductLabel\\:\\:getCollection\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Model/ProductLabelRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$items of method AlpineCommerce\\\\ProductLabels\\\\Api\\\\Data\\\\ProductLabelSearchResultsInterface\\:\\:setItems\\(\\) expects array\\<AlpineCommerce\\\\ProductLabels\\\\Api\\\\Data\\\\ProductLabelInterface\\>, array\\<Magento\\\\Framework\\\\DataObject\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Model/ProductLabelRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:delete\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\ProductLabels\\\\Api\\\\Data\\\\ProductLabelInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Model/ProductLabelRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:load\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\ProductLabels\\\\Api\\\\Data\\\\ProductLabelInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Model/ProductLabelRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:save\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\ProductLabels\\\\Api\\\\Data\\\\ProductLabelInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductLabels/Model/ProductLabelRepository.php
+
+		-
+			message: "#^Return type \\(void\\) of method AlpineCommerce\\\\ProductQuestions\\\\Block\\\\Adminhtml\\\\Question\\\\Edit\\\\Form\\:\\:_prepareLayout\\(\\) should be compatible with return type \\(\\$this\\(Magento\\\\Backend\\\\Block\\\\Widget\\\\Container\\)\\) of method Magento\\\\Backend\\\\Block\\\\Widget\\\\Container\\:\\:_prepareLayout\\(\\)$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Block/Adminhtml/Question/Edit/Form.php
+
+		-
+			message: "#^Setter methods like \\$this\\(AlpineCommerce\\\\ProductQuestions\\\\Block\\\\Adminhtml\\\\Question\\\\Edit\\\\Form\\)\\:\\:setTemplate\\(\\) are deprecated in Block classes, use constructor arguments instead$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Block/Adminhtml/Question/Edit/Form.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Answer/Delete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Answer/Delete.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\App\\\\RequestInterface\\:\\:getPostValue\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Answer/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Answer/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Answer/Save.php
+
+		-
+			message: "#^Property AlpineCommerce\\\\ProductQuestions\\\\Controller\\\\Adminhtml\\\\Answer\\\\Save\\:\\:\\$questionRepository is never read, only written\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Answer/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Question/Delete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Question/Delete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Question/DeleteList.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Question/DeleteList.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:addBreadcrumb\\(\\)\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Question/Edit.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Question/Edit.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Question/Edit.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:addBreadcrumb\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Question/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Question/Index.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\ProductQuestions\\\\Controller\\\\Adminhtml\\\\Question\\\\Index\\:\\:execute\\(\\) should return Magento\\\\Backend\\\\Model\\\\View\\\\Result\\\\Page but returns Magento\\\\Framework\\\\View\\\\Result\\\\Page\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Question/Index.php
+
+		-
+			message: "#^Parameter \\#1 \\$prefix of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:prepend\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Question/Index.php
+
+		-
+			message: "#^Call to an undefined method AlpineCommerce\\\\ProductQuestions\\\\Api\\\\Data\\\\QuestionInterface\\:\\:setData\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Question/Save.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\App\\\\RequestInterface\\:\\:getPostValue\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Question/Save.php
+
+		-
+			message: "#^Collections should be used directly via factory, not via AlpineCommerce\\\\ProductQuestions\\\\Model\\\\Answer\\:\\:getCollection\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Question/Save.php
+
+		-
+			message: "#^Left side of && is always true\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Question/Save.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\ProductQuestions\\\\Controller\\\\Adminhtml\\\\Question\\\\Save\\:\\:findExistingOfficialAnswer\\(\\) should return AlpineCommerce\\\\ProductQuestions\\\\Api\\\\Data\\\\AnswerInterface\\|null but returns Magento\\\\Framework\\\\DataObject\\|null\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Question/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Question/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Question/Save.php
+
+		-
+			message: "#^Parameter \\#2 \\$condition of method Magento\\\\Framework\\\\Data\\\\Collection\\\\AbstractDb\\:\\:addFieldToFilter\\(\\) expects array\\|string\\|null, int given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Adminhtml/Question/Save.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\Controller\\\\ResultInterface\\:\\:getConfig\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Index/Index.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\ProductQuestions\\\\Controller\\\\Index\\\\Index\\:\\:execute\\(\\) should return Magento\\\\Framework\\\\View\\\\Result\\\\Page but returns Magento\\\\Framework\\\\Controller\\\\ResultInterface\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Index/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\Controller\\\\ResultInterface\\:\\:forward\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Controller/Index/View.php
+
+		-
+			message: "#^Collections should be used directly via factory, not via AlpineCommerce\\\\ProductQuestions\\\\Model\\\\Answer\\:\\:getCollection\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Model/AnswerRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$items of method AlpineCommerce\\\\ProductQuestions\\\\Api\\\\Data\\\\AnswerSearchResultsInterface\\:\\:setItems\\(\\) expects array\\<AlpineCommerce\\\\ProductQuestions\\\\Api\\\\Data\\\\AnswerInterface\\>, array\\<Magento\\\\Framework\\\\DataObject\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Model/AnswerRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:delete\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\ProductQuestions\\\\Api\\\\Data\\\\AnswerInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Model/AnswerRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:load\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\ProductQuestions\\\\Api\\\\Data\\\\AnswerInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Model/AnswerRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:save\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\ProductQuestions\\\\Api\\\\Data\\\\AnswerInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Model/AnswerRepository.php
+
+		-
+			message: "#^Collections should be used directly via factory, not via AlpineCommerce\\\\ProductQuestions\\\\Model\\\\Question\\:\\:getCollection\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Model/QuestionRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$items of method AlpineCommerce\\\\ProductQuestions\\\\Api\\\\Data\\\\QuestionSearchResultsInterface\\:\\:setItems\\(\\) expects array\\<AlpineCommerce\\\\ProductQuestions\\\\Api\\\\Data\\\\QuestionInterface\\>, array\\<Magento\\\\Framework\\\\DataObject\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Model/QuestionRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:delete\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\ProductQuestions\\\\Api\\\\Data\\\\QuestionInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Model/QuestionRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:load\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\ProductQuestions\\\\Api\\\\Data\\\\QuestionInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Model/QuestionRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:save\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\ProductQuestions\\\\Api\\\\Data\\\\QuestionInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Model/QuestionRepository.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\App\\\\RequestInterface\\:\\:getClientIp\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Model/Rest/QuestionRestService.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:save\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\ProductQuestions\\\\Api\\\\Data\\\\VoteInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Model/Rest/QuestionRestService.php
+
+		-
+			message: "#^Parameter \\#2 \\$condition of method Magento\\\\Framework\\\\Data\\\\Collection\\\\AbstractDb\\:\\:addFieldToFilter\\(\\) expects array\\|string\\|null, int\\<min, \\-1\\>\\|int\\<1, max\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductQuestions/Ui/DataProvider/QuestionFormDataProvider.php
+
+		-
+			message: "#^Parameter \\#2 \\$condition of method Magento\\\\Framework\\\\Data\\\\Collection\\\\AbstractDb\\:\\:addFieldToFilter\\(\\) expects array\\|string\\|null, int given\\.$#"
+			count: 3
+			path: app/code/AlpineCommerce/ProductReviews/Block/Frontend/ReviewList.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/ProductReviews/Controller/Adminhtml/Review/Delete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Controller/Adminhtml/Review/Delete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Controller/Adminhtml/Review/DeleteList.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Controller/Adminhtml/Review/DeleteList.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:addBreadcrumb\\(\\)\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/ProductReviews/Controller/Adminhtml/Review/Edit.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Controller/Adminhtml/Review/Edit.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Controller/Adminhtml/Review/Edit.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:addBreadcrumb\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Controller/Adminhtml/Review/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Controller/Adminhtml/Review/Index.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\ProductReviews\\\\Controller\\\\Adminhtml\\\\Review\\\\Index\\:\\:execute\\(\\) should return Magento\\\\Backend\\\\Model\\\\View\\\\Result\\\\Page but returns Magento\\\\Framework\\\\View\\\\Result\\\\Page\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Controller/Adminhtml/Review/Index.php
+
+		-
+			message: "#^Parameter \\#1 \\$prefix of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:prepend\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Controller/Adminhtml/Review/Index.php
+
+		-
+			message: "#^Call to an undefined method AlpineCommerce\\\\ProductReviews\\\\Api\\\\Data\\\\ReviewInterface\\:\\:setData\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Controller/Adminhtml/Review/Save.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\App\\\\RequestInterface\\:\\:getPostValue\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Controller/Adminhtml/Review/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/ProductReviews/Controller/Adminhtml/Review/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Controller/Adminhtml/Review/Save.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\Controller\\\\ResultInterface\\:\\:getConfig\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Controller/Index/Index.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\ProductReviews\\\\Controller\\\\Index\\\\Index\\:\\:execute\\(\\) should return Magento\\\\Framework\\\\View\\\\Result\\\\Page but returns Magento\\\\Framework\\\\Controller\\\\ResultInterface\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Controller/Index/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\App\\\\RequestInterface\\:\\:getPostValue\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Controller/Index/Submit.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:save\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\ProductReviews\\\\Api\\\\Data\\\\ReviewHelpfulInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Model/Rest/ReviewRestService.php
+
+		-
+			message: "#^Collections should be used directly via factory, not via AlpineCommerce\\\\ProductReviews\\\\Model\\\\Review\\:\\:getCollection\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Model/ReviewRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$items of method AlpineCommerce\\\\ProductReviews\\\\Api\\\\Data\\\\ReviewSearchResultsInterface\\:\\:setItems\\(\\) expects array\\<AlpineCommerce\\\\ProductReviews\\\\Api\\\\Data\\\\ReviewInterface\\>, array\\<Magento\\\\Framework\\\\DataObject\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Model/ReviewRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:delete\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\ProductReviews\\\\Api\\\\Data\\\\ReviewInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Model/ReviewRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:load\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\ProductReviews\\\\Api\\\\Data\\\\ReviewInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Model/ReviewRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:save\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\ProductReviews\\\\Api\\\\Data\\\\ReviewInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Model/ReviewRepository.php
+
+		-
+			message: "#^Parameter \\#2 \\$condition of method Magento\\\\Framework\\\\Data\\\\Collection\\\\AbstractDb\\:\\:addFieldToFilter\\(\\) expects array\\|string\\|null, int\\<min, \\-1\\>\\|int\\<1, max\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/ProductReviews/Ui/DataProvider/ReviewFormDataProvider.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\OrderRepositoryInterface\\:\\:createSearchCriteriaBuilder\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Block/Customer/Request.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 4
+			path: app/code/AlpineCommerce/Rma/Controller/Adminhtml/Rma/AbstractRma.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\Rma\\\\Controller\\\\Adminhtml\\\\Rma\\\\AbstractRma\\:\\:changeStatus\\(\\) invoked with 4 parameters, 3 required\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Controller/Adminhtml/Rma/Close.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:addBreadcrumb\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Controller/Adminhtml/Rma/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Controller/Adminhtml/Rma/Index.php
+
+		-
+			message: "#^Parameter \\#1 \\$prefix of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:prepend\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Controller/Adminhtml/Rma/Index.php
+
+		-
+			message: "#^Property AlpineCommerce\\\\Rma\\\\Controller\\\\Adminhtml\\\\Rma\\\\Index\\:\\:\\$context is never read, only written\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Controller/Adminhtml/Rma/Index.php
+
+		-
+			message: "#^Property AlpineCommerce\\\\Rma\\\\Controller\\\\Adminhtml\\\\Rma\\\\Index\\:\\:\\$rmaCollectionFactory is never read, only written\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Controller/Adminhtml/Rma/Index.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 3
+			path: app/code/AlpineCommerce/Rma/Controller/Adminhtml/Rma/MarkReceived.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Controller/Adminhtml/Rma/MarkReceived.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 3
+			path: app/code/AlpineCommerce/Rma/Controller/Adminhtml/Rma/Refund.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Controller/Adminhtml/Rma/Refund.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\Controller\\\\ResultInterface\\:\\:setPath\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Controller/Index/Request.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:getData\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Controller/Index/Request.php
+
+		-
+			message: "#^Left side of && is always true\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Controller/Index/Request.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 7
+			path: app/code/AlpineCommerce/Rma/Controller/Index/Request.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Controller/Index/Request.php
+
+		-
+			message: "#^Parameter \\#2 \\$condition of method Magento\\\\Framework\\\\Data\\\\Collection\\\\AbstractDb\\:\\:addFieldToFilter\\(\\) expects array\\|string\\|null, int given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Controller/Index/Request.php
+
+		-
+			message: "#^Parameter \\#2 \\$condition of method Magento\\\\Framework\\\\Data\\\\Collection\\\\AbstractDb\\:\\:addFieldToFilter\\(\\) expects array\\|string\\|null, int\\<min, \\-1\\>\\|int\\<1, max\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Controller/Index/Request.php
+
+		-
+			message: "#^Property AlpineCommerce\\\\Rma\\\\Controller\\\\Index\\\\Request\\:\\:\\$context is never read, only written\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Controller/Index/Request.php
+
+		-
+			message: "#^Use service contracts to persist entities in favour of AlpineCommerce\\\\Rma\\\\Model\\\\Rma\\:\\:save\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Controller/Index/Request.php
+
+		-
+			message: "#^Call to an undefined method AlpineCommerce\\\\Rma\\\\Model\\\\Rma\\:\\:_getExtensionAttributes\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Model/Rma.php
+
+		-
+			message: "#^Call to an undefined method AlpineCommerce\\\\Rma\\\\Model\\\\Rma\\:\\:_setExtensionAttributes\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Model/Rma.php
+
+		-
+			message: "#^Collections should be used directly via factory, not via AlpineCommerce\\\\Rma\\\\Model\\\\RmaItem\\:\\:getCollection\\(\\) method$#"
+			count: 2
+			path: app/code/AlpineCommerce/Rma/Model/RmaItemRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$items of method Magento\\\\Framework\\\\Api\\\\SearchResultsInterface\\:\\:setItems\\(\\) expects array\\<Magento\\\\Framework\\\\Api\\\\ExtensibleDataInterface\\>, array\\<Magento\\\\Framework\\\\DataObject\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Model/RmaItemRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:delete\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\Rma\\\\Api\\\\Data\\\\RmaItemInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Model/RmaItemRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:save\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\Rma\\\\Api\\\\Data\\\\RmaItemInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Model/RmaItemRepository.php
+
+		-
+			message: "#^Parameter \\#2 \\$condition of method Magento\\\\Framework\\\\Data\\\\Collection\\\\AbstractDb\\:\\:addFieldToFilter\\(\\) expects array\\|string\\|null, int given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Model/RmaItemRepository.php
+
+		-
+			message: "#^Collections should be used directly via factory, not via AlpineCommerce\\\\Rma\\\\Model\\\\Rma\\:\\:getCollection\\(\\) method$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Model/RmaRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$items of method Magento\\\\Framework\\\\Api\\\\SearchResultsInterface\\:\\:setItems\\(\\) expects array\\<Magento\\\\Framework\\\\Api\\\\ExtensibleDataInterface\\>, array\\<Magento\\\\Framework\\\\DataObject\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Model/RmaRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:delete\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\Rma\\\\Api\\\\Data\\\\RmaInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Model/RmaRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:save\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\Rma\\\\Api\\\\Data\\\\RmaInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Model/RmaRepository.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:addStatusHistoryComment\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Observer/OrderPlaceAfter.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:save\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Observer/OrderPlaceAfter.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:setData\\(\\)\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/Rma/Observer/OrderPlaceAfter.php
+
+		-
+			message: "#^Property AlpineCommerce\\\\Rma\\\\Observer\\\\OrderPlaceAfter\\:\\:\\$logger is never read, only written\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Observer/OrderPlaceAfter.php
+
+		-
+			message: "#^Call to an undefined method AlpineCommerce\\\\Rma\\\\Api\\\\Data\\\\RmaInterface\\:\\:getCreditmemoId\\(\\)\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/Rma/Service/RmaService.php
+
+		-
+			message: "#^Call to an undefined method AlpineCommerce\\\\Rma\\\\Api\\\\Data\\\\RmaInterface\\:\\:setCreditmemoId\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Service/RmaService.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface\\:\\:getItemById\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Service/RmaService.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\Rma\\\\Service\\\\RmaService\\:\\:getByOrder\\(\\) should return array\\<AlpineCommerce\\\\Rma\\\\Api\\\\Data\\\\RmaInterface\\> but returns array\\<Magento\\\\Framework\\\\Api\\\\ExtensibleDataInterface\\>\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Service/RmaService.php
+
+		-
+			message: "#^Parameter \\#1 \\$order of method AlpineCommerce\\\\Rma\\\\Service\\\\RmaService\\:\\:assertRmaEligible\\(\\) expects Magento\\\\Sales\\\\Model\\\\Order, Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Service/RmaService.php
+
+		-
+			message: "#^Parameter \\#1 \\$order of method AlpineCommerce\\\\Rma\\\\Service\\\\RmaService\\:\\:validateItemQuantities\\(\\) expects Magento\\\\Sales\\\\Model\\\\Order, Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Service/RmaService.php
+
+		-
+			message: "#^Parameter \\#1 \\$order of method Magento\\\\Sales\\\\Model\\\\Order\\\\CreditmemoFactory\\:\\:createByOrder\\(\\) expects Magento\\\\Sales\\\\Model\\\\Order, Magento\\\\Sales\\\\Api\\\\Data\\\\OrderInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Service/RmaService.php
+
+		-
+			message: "#^Property AlpineCommerce\\\\Rma\\\\Service\\\\RmaService\\:\\:\\$logger is never read, only written\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/Rma/Service/RmaService.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:addBreadcrumb\\(\\)\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/StoreLocator/Controller/Adminhtml/Store/AbstractAction.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreLocator/Controller/Adminhtml/Store/AbstractAction.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\StoreLocator\\\\Controller\\\\Adminhtml\\\\Store\\\\AbstractAction\\:\\:initPage\\(\\) should return Magento\\\\Backend\\\\Model\\\\View\\\\Result\\\\Page but returns Magento\\\\Framework\\\\View\\\\Result\\\\Page\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreLocator/Controller/Adminhtml/Store/AbstractAction.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/StoreLocator/Controller/Adminhtml/Store/Delete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreLocator/Controller/Adminhtml/Store/Delete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreLocator/Controller/Adminhtml/Store/Edit.php
+
+		-
+			message: "#^Parameter \\#1 \\$prefix of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:prepend\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreLocator/Controller/Adminhtml/Store/Edit.php
+
+		-
+			message: "#^Parameter \\#1 \\$prefix of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:prepend\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreLocator/Controller/Adminhtml/Store/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\Controller\\\\ResultInterface\\:\\:setPath\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreLocator/Controller/Adminhtml/Store/MassDelete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreLocator/Controller/Adminhtml/Store/MassDelete.php
+
+		-
+			message: "#^Parameter \\#1 \\$store of method AlpineCommerce\\\\StoreLocator\\\\Api\\\\StoreRepositoryInterface\\:\\:delete\\(\\) expects AlpineCommerce\\\\StoreLocator\\\\Api\\\\Data\\\\StoreInterface, Magento\\\\Framework\\\\DataObject given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreLocator/Controller/Adminhtml/Store/MassDelete.php
+
+		-
+			message: "#^Call to an undefined method AlpineCommerce\\\\StoreLocator\\\\Api\\\\Data\\\\StoreInterface\\:\\:setData\\(\\)\\.$#"
+			count: 3
+			path: app/code/AlpineCommerce/StoreLocator/Controller/Adminhtml/Store/Save.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\App\\\\RequestInterface\\:\\:getPostValue\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreLocator/Controller/Adminhtml/Store/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/StoreLocator/Controller/Adminhtml/Store/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreLocator/Controller/Adminhtml/Store/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$title of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:set\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreLocator/Controller/Index/Index.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\StoreLocator\\\\Model\\\\StoreRepository\\:\\:getActiveStores\\(\\) should return array\\<AlpineCommerce\\\\StoreLocator\\\\Api\\\\Data\\\\StoreInterface\\> but returns array\\<Magento\\\\Framework\\\\DataObject\\>\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreLocator/Model/StoreRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$items of method Magento\\\\Framework\\\\Api\\\\SearchResultsInterface\\:\\:setItems\\(\\) expects array\\<Magento\\\\Framework\\\\Api\\\\ExtensibleDataInterface\\>, array\\<Magento\\\\Framework\\\\DataObject\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreLocator/Model/StoreRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:delete\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\StoreLocator\\\\Api\\\\Data\\\\StoreInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreLocator/Model/StoreRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:load\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\StoreLocator\\\\Api\\\\Data\\\\StoreInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreLocator/Model/StoreRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:save\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\StoreLocator\\\\Api\\\\Data\\\\StoreInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreLocator/Model/StoreRepository.php
+
+		-
+			message: "#^Parameter \\#2 \\$condition of method Magento\\\\Framework\\\\Data\\\\Collection\\\\AbstractDb\\:\\:addFieldToFilter\\(\\) expects array\\|string\\|null, int given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreLocator/Model/StoreRepository.php
+
+		-
+			message: "#^Parameter \\#2 \\$condition of method Magento\\\\Framework\\\\Data\\\\Collection\\\\AbstractDb\\:\\:addFieldToFilter\\(\\) expects array\\|string\\|null, int\\<min, \\-1\\>\\|int\\<1, max\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreLocator/Ui/DataProvider/StoreFormDataProvider.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:addBreadcrumb\\(\\)\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/StorePickup/Controller/Adminhtml/Store/AbstractAction.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\View\\\\Result\\\\Page\\:\\:setActiveMenu\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Controller/Adminhtml/Store/AbstractAction.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\StorePickup\\\\Controller\\\\Adminhtml\\\\Store\\\\AbstractAction\\:\\:initPage\\(\\) should return Magento\\\\Backend\\\\Model\\\\View\\\\Result\\\\Page but returns Magento\\\\Framework\\\\View\\\\Result\\\\Page\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Controller/Adminhtml/Store/AbstractAction.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/StorePickup/Controller/Adminhtml/Store/Delete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Controller/Adminhtml/Store/Delete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Controller/Adminhtml/Store/Edit.php
+
+		-
+			message: "#^Parameter \\#1 \\$prefix of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:prepend\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Controller/Adminhtml/Store/Edit.php
+
+		-
+			message: "#^Parameter \\#1 \\$prefix of method Magento\\\\Framework\\\\View\\\\Page\\\\Title\\:\\:prepend\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Controller/Adminhtml/Store/Index.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\Controller\\\\ResultInterface\\:\\:setPath\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Controller/Adminhtml/Store/MassDelete.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Controller/Adminhtml/Store/MassDelete.php
+
+		-
+			message: "#^Parameter \\#1 \\$storeInfo of method AlpineCommerce\\\\StorePickup\\\\Api\\\\StoreInfoRepositoryInterface\\:\\:delete\\(\\) expects AlpineCommerce\\\\StorePickup\\\\Api\\\\Data\\\\StoreInfoInterface, Magento\\\\Framework\\\\DataObject given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Controller/Adminhtml/Store/MassDelete.php
+
+		-
+			message: "#^Call to an undefined method AlpineCommerce\\\\StorePickup\\\\Api\\\\Data\\\\StoreInfoInterface\\:\\:getEntityId\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Controller/Adminhtml/Store/Save.php
+
+		-
+			message: "#^Call to an undefined method AlpineCommerce\\\\StorePickup\\\\Api\\\\Data\\\\StoreInfoInterface\\:\\:setData\\(\\)\\.$#"
+			count: 3
+			path: app/code/AlpineCommerce/StorePickup/Controller/Adminhtml/Store/Save.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Framework\\\\App\\\\RequestInterface\\:\\:getPostValue\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Controller/Adminhtml/Store/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addErrorMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 2
+			path: app/code/AlpineCommerce/StorePickup/Controller/Adminhtml/Store/Save.php
+
+		-
+			message: "#^Parameter \\#1 \\$message of method Magento\\\\Framework\\\\Message\\\\ManagerInterface\\:\\:addSuccessMessage\\(\\) expects string, Magento\\\\Framework\\\\Phrase given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Controller/Adminhtml/Store/Save.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Quote\\\\Api\\\\Data\\\\CartInterface\\:\\:getAllVisibleItems\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Model/Checkout/StorePickupCartManagement.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Quote\\\\Api\\\\Data\\\\CartInterface\\:\\:setAlpinecommercePickupSourceCode\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Model/Checkout/StorePickupCartManagement.php
+
+		-
+			message: "#^Left side of && is always true\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Model/Checkout/StorePickupConfigProvider.php
+
+		-
+			message: "#^Call to an undefined method AlpineCommerce\\\\StorePickup\\\\Api\\\\Data\\\\StoreInfoInterface\\:\\:getId\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Model/StoreInfoRepository.php
+
+		-
+			message: "#^Method AlpineCommerce\\\\StorePickup\\\\Model\\\\StoreInfoRepository\\:\\:getActiveStores\\(\\) should return array\\<AlpineCommerce\\\\StorePickup\\\\Api\\\\Data\\\\StoreInfoInterface\\> but returns array\\<Magento\\\\Framework\\\\DataObject\\>\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Model/StoreInfoRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:delete\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\StorePickup\\\\Api\\\\Data\\\\StoreInfoInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Model/StoreInfoRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:load\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\StorePickup\\\\Api\\\\Data\\\\StoreInfoInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Model/StoreInfoRepository.php
+
+		-
+			message: "#^Parameter \\#1 \\$object of method Magento\\\\Framework\\\\Model\\\\ResourceModel\\\\Db\\\\AbstractDb\\:\\:save\\(\\) expects Magento\\\\Framework\\\\Model\\\\AbstractModel, AlpineCommerce\\\\StorePickup\\\\Api\\\\Data\\\\StoreInfoInterface given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Model/StoreInfoRepository.php
+
+		-
+			message: "#^Parameter \\#2 \\$condition of method Magento\\\\Framework\\\\Data\\\\Collection\\\\AbstractDb\\:\\:addFieldToFilter\\(\\) expects array\\|string\\|null, int given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Model/StoreInfoRepository.php
+
+		-
+			message: "#^Parameter \\#2 \\$condition of method Magento\\\\Framework\\\\Data\\\\Collection\\\\AbstractDb\\:\\:addFieldToFilter\\(\\) expects array\\|string\\|null, int\\<min, \\-1\\>\\|int\\<1, max\\> given\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StorePickup/Ui/DataProvider/StoreInfoFormDataProvider.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Catalog\\\\Api\\\\Data\\\\ProductInterface\\:\\:getShortDescription\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreSetup/Plugin/Product/BeforeSave.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Catalog\\\\Api\\\\Data\\\\ProductInterface\\:\\:setShortDescription\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreSetup/Plugin/Product/BeforeSave.php
+
+		-
+			message: "#^Call to an undefined method Magento\\\\Store\\\\Api\\\\Data\\\\StoreInterface\\:\\:getCurrentCurrencyCode\\(\\)\\.$#"
+			count: 1
+			path: app/code/AlpineCommerce/StoreSetup/Service/Config.php
+
+		-
+			message: "#^Return type \\(void\\) of method AlpineCommerce\\\\StoreSetup\\\\Setup\\\\Patch\\\\Data\\\\CreateStores\\:\\:apply\\(\\) should be compatible with return type \\(\\$this\\(Magento\\\\Framework\\\\Setup\\\\Patch\\\\PatchInterface\\)\\) of method Magento\\\\Framework\\\\Setup\\\\Patch\\\\PatchInterface\\:\\:apply\\(\\)$#"
+			count: 2
+			path: app/code/AlpineCommerce/StoreSetup/Setup/Patch/Data/CreateStores.php
