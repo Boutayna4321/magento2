@@ -160,6 +160,12 @@ form.product-item .product-item-link {
     color: var(--color-granite);
 }
 
+form.product-item .product-item-material {
+    margin-bottom: calc(var(--spacing) * 2);
+    font-size: var(--text-sm);
+    color: var(--color-slate);
+}
+
 form.product-item .price-box,
 form.product-item .price-box .price {
     font-size: var(--text-base);
@@ -281,4 +287,25 @@ form.product-item [x-data="initWishlist()"] {
     font-weight: 600;
     letter-spacing: 0.05em;
     text-transform: uppercase;
+}
+
+/* Women / Men buttons of the home rail */
+.rail-filter {
+    border: 1px solid var(--color-line);
+    border-radius: 2px;
+    padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3.5);
+    font-size: var(--text-sm);
+    line-height: 1;
+    color: var(--color-granite);
+    transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+
+.rail-filter:hover {
+    border-color: var(--color-granite);
+}
+
+.rail-filter[aria-pressed="true"] {
+    border-color: var(--color-granite);
+    background-color: var(--color-granite);
+    color: #fff;
 }

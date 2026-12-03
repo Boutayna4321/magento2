@@ -32,6 +32,11 @@ if ($tiles === []) {
                     <span class="mt-3 block text-base md:text-lg font-medium [font-stretch:118%] group-hover:underline underline-offset-4">
                         <?= $escaper->escapeHtml($tile['title']) ?>
                     </span>
+                    <?php if ($tile['count'] > 0): ?>
+                        <span class="mt-1 block text-sm text-slate">
+                            <?= $escaper->escapeHtml(__('%1 products', $tile['count'])) ?>
+                        </span>
+                    <?php endif; ?>
                 </a>
             </li>
         <?php endforeach; ?>

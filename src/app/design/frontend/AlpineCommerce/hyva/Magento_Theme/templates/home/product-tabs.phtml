@@ -6,6 +6,7 @@
 declare(strict_types=1);
 
 use AlpineCommerce\HomePage\ViewModel\ProductTabs;
+use AlpineCommerce\HomePage\ViewModel\RailFilters;
 use Hyva\Theme\Model\ViewModelRegistry;
 use Hyva\Theme\ViewModel\HyvaCsp;
 use Hyva\Theme\ViewModel\ProductListItem;
@@ -19,10 +20,17 @@ use Magento\Framework\View\Element\Template;
 /** @var HyvaCsp $hyvaCsp */
 /** @var ProductTabs $tabsViewModel */
 $tabsViewModel = $block->getData('view_model');
-$tabs = $tabsViewModel->getTabs(8);
+$tabs = $tabsViewModel->getTabs(12);
 if ($tabs === []) {
     return;
 }
+/** "All" shows this many products; a filter shows every product of its group. */
+$shownByDefault = 8;
+/** @var RailFilters|null $filtersViewModel */
+$filtersViewModel = $block->getData('filters_view_model');
+$filters = count($tabs) === 1 && $filtersViewModel
+    ? $filtersViewModel->get($tabs[0]['products'])
+    : ['filters' => [], 'byProduct' => []];
 $productListItem = $viewModels->require(ProductListItem::class);
 $itemRenderer = $block->getLayout()->getBlock('product_list_item');
 $firstCode = $tabs[0]['code'];
@@ -57,6 +65,18 @@ $firstCode = $tabs[0]['code'];
             },
             seeAllUrl() {
                 return this.urls[this.active] || '';
+            },
+            filter: 'all',
+            isFilter(code) {
+                return this.filter === code;
+            },
+            setFilter(code) {
+                this.filter = code;
+            },
+            shows(index, groups) {
+                return this.filter === 'all'
+                    ? index < <?= (int) $shownByDefault ?>
+                    : groups.split(' ').includes(this.filter);
             }
         };
     }
@@ -66,7 +86,22 @@ $firstCode = $tabs[0]['code'];
 <section class="reveal home-products pb-16 md:pb-24" x-data="initHomeProductTabs" aria-labelledby="home-products-title">
     <?php if (count($tabs) === 1): ?>
         <div class="mb-8 flex items-end justify-between gap-6">
-            <h2 id="home-products-title" class="text-3xl md:text-4xl"><?= $escaper->escapeHtml($tabs[0]['title']) ?></h2>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
+                <h2 id="home-products-title" class="text-3xl md:text-4xl"><?= $escaper->escapeHtml($tabs[0]['title']) ?></h2>
+                <?php if ($filters['filters'] !== []): ?>
+                    <div class="flex gap-2" role="group" aria-label="<?= $escaper->escapeHtmlAttr(__('Show products for')) ?>">
+                        <?php foreach (array_merge([['code' => 'all', 'title' => __('All')]], $filters['filters']) as $filter): ?>
+                            <?php $filterCode = $escaper->escapeHtmlAttr($escaper->escapeJs($filter['code'])) ?>
+                            <button type="button" class="rail-filter"
+                                    :aria-pressed="isFilter('<?= /* @noEscape */ $filterCode ?>')"
+                                    aria-pressed="<?= $filter['code'] === 'all' ? 'true' : 'false' ?>"
+                                    @click="setFilter('<?= /* @noEscape */ $filterCode ?>')">
+                                <?= $escaper->escapeHtml($filter['title']) ?>
+                            </button>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+            </div>
             <?php if ($tabs[0]['url']): ?>
                 <a class="link-underline mb-1 shrink-0 text-sm" href="<?= $escaper->escapeUrl($tabs[0]['url']) ?>">
                     <?= $escaper->escapeHtml(__('Shop all')) ?>
@@ -107,8 +142,13 @@ $firstCode = $tabs[0]['code'];
              x-show="isActive('<?= $escaper->escapeHtmlAttr($escaper->escapeJs($code)) ?>')"
              <?php if ($code !== $firstCode): ?>x-cloak<?php endif; ?>
              class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-5">
-            <?php foreach ($tab['products'] as $product): ?>
-                <div class="flex">
+            <?php foreach (array_values($tab['products']) as $index => $product): ?>
+                <?php $groups = implode(' ', $filters['byProduct'][(int) $product->getId()] ?? []) ?>
+                <div class="flex"
+                     <?php if ($filters['filters'] !== []): ?>
+                         x-show="shows(<?= (int) $index ?>, '<?= $escaper->escapeHtmlAttr($escaper->escapeJs($groups)) ?>')"
+                     <?php endif; ?>
+                     <?php if ($index >= $shownByDefault): ?>x-cloak<?php endif; ?>>
                     <?= /* @noEscape */ $itemRenderer
                         ? $productListItem->getItemHtmlWithRenderer(
                             $itemRenderer,
