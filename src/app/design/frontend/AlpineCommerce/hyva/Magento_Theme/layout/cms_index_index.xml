@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <!--
 /**
- * AlpineCommerce home page: hero, categories, product tabs, store pickup, AlpineClub, journal, service row.
+ * Cordée home page: hero, categories, the winter edit, store pickup, journal and the club.
  * Data comes from AlpineCommerce_HomePage view models; copy is translated in the theme i18n files.
  */
 -->
@@ -22,32 +22,32 @@
                 <arguments>
                     <argument name="view_model" xsi:type="object">AlpineCommerce\HomePage\ViewModel\CategoryTiles</argument>
                     <argument name="tiles" xsi:type="array">
-                        <item name="jackets" xsi:type="array">
+                        <item name="men_jackets" xsi:type="array">
+                            <item name="category_id" xsi:type="string">14</item>
+                            <item name="title" xsi:type="string">Men's jackets</item>
+                            <item name="image" xsi:type="string">images/category-men-jackets.webp</item>
+                        </item>
+                        <item name="women_jackets" xsi:type="array">
                             <item name="category_id" xsi:type="string">23</item>
-                            <item name="title" xsi:type="string">Jackets</item>
-                            <item name="image" xsi:type="string">images/category-jackets.webp</item>
+                            <item name="title" xsi:type="string">Women's jackets</item>
+                            <item name="image" xsi:type="string">images/category-women-jackets.webp</item>
+                        </item>
+                        <item name="fleece" xsi:type="array">
+                            <item name="category_id" xsi:type="string">15</item>
+                            <item name="title" xsi:type="string">Hoodies &amp; fleece</item>
+                            <item name="image" xsi:type="string">images/category-fleece.webp</item>
                         </item>
                         <item name="bags" xsi:type="array">
                             <item name="category_id" xsi:type="string">4</item>
-                            <item name="title" xsi:type="string">Bags</item>
+                            <item name="title" xsi:type="string">Packs &amp; bags</item>
                             <item name="image" xsi:type="string">images/category-bags.webp</item>
-                        </item>
-                        <item name="watches" xsi:type="array">
-                            <item name="category_id" xsi:type="string">6</item>
-                            <item name="title" xsi:type="string">Watches</item>
-                            <item name="image" xsi:type="string">images/category-watches.webp</item>
-                        </item>
-                        <item name="fitness" xsi:type="array">
-                            <item name="category_id" xsi:type="string">5</item>
-                            <item name="title" xsi:type="string">Fitness</item>
-                            <item name="image" xsi:type="string">images/category-fitness.webp</item>
                         </item>
                     </argument>
                 </arguments>
             </block>
             <block class="AlpineCommerce\HomePage\Block\Section" name="home.products" template="Magento_Theme::home/product-tabs.phtml" after="home.categories">
                 <arguments>
-                    <argument name="view_model" xsi:type="object">AlpineCommerce\HomePage\ViewModel\ProductTabs</argument>
+                    <argument name="view_model" xsi:type="object">AlpineCommerce\HomePage\ViewModel\WinterEdit</argument>
                 </arguments>
             </block>
         </referenceContainer>
@@ -57,17 +57,16 @@
                     <argument name="view_model" xsi:type="object">AlpineCommerce\HomePage\ViewModel\StoreFinder</argument>
                 </arguments>
             </block>
-            <block name="home.club" template="Magento_Theme::home/club.phtml" after="home.pickup">
+            <block name="home.club" template="Magento_Theme::home/club.phtml" after="home.journal">
                 <arguments>
                     <argument name="view_model" xsi:type="object">AlpineCommerce\HomePage\ViewModel\Club</argument>
                 </arguments>
             </block>
-            <block name="home.journal" template="Magento_Theme::home/journal.phtml" after="home.club">
+            <block name="home.journal" template="Magento_Theme::home/journal.phtml" after="home.pickup">
                 <arguments>
                     <argument name="view_model" xsi:type="object">AlpineCommerce\HomePage\ViewModel\Journal</argument>
                 </arguments>
             </block>
-            <block name="home.service" template="Magento_Theme::home/service.phtml" after="home.journal"/>
         </referenceContainer>
         <referenceContainer name="before.body.end">
             <block name="home.reveal" template="Magento_Theme::home/reveal.phtml"/>

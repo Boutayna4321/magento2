@@ -27,6 +27,9 @@ class StoreFinder implements ArgumentInterface
     public function getStores(int $limit = 0): array
     {
         $stores = array_values($this->storeRepository->getActiveStores());
+        // Stores with opening hours first, so the finder leads with complete information; order kept otherwise.
+        $complete = array_filter($stores, fn (StoreInterface $store): bool => (string) $store->getOpeningHours() !== '');
+        $stores = array_merge($complete, array_diff_key($stores, $complete));
         if ($limit > 0) {
             $stores = array_slice($stores, 0, $limit);
         }

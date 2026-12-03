@@ -69,6 +69,17 @@ class StoreFinderTest extends TestCase
         self::assertSame(['A', 'B'], array_column($stores, 'name'));
     }
 
+    public function testStoresWithOpeningHoursComeFirstInTheirOriginalOrder(): void
+    {
+        $rows = $this->finder([
+            $this->store('Casablanca Main', '5 Rue Hassan II', '20000', 'Casablanca'),
+            $this->store('Paris Bastille', '12 Rue de la Roquette', '75011', 'Paris', 'Mon–Sat 10:00–19:00'),
+            $this->store('Lyon Part-Dieu', '17 Rue du Docteur Bouchut', '69003', 'Lyon', 'Mon–Sat 10:00–19:00'),
+        ])->getStores(2);
+
+        self::assertSame(['Paris Bastille', 'Lyon Part-Dieu'], array_column($rows, 'name'));
+    }
+
     public function testAllStoresUrlPointsToStoreLocator(): void
     {
         self::assertSame('http://shop/store-locator', $this->finder([])->getAllStoresUrl());

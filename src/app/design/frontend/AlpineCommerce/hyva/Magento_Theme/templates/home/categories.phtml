@@ -21,15 +21,15 @@ if ($tiles === []) {
     <h2 id="home-categories-title" class="text-3xl md:text-4xl mb-8 md:mb-10">
         <?= $escaper->escapeHtml(__('Shop by category')) ?>
     </h2>
-    <ul class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+    <ul class="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-8 md:gap-5">
         <?php foreach ($tiles as $tile): ?>
             <li>
                 <a class="zoom-on-hover group block" href="<?= $escaper->escapeUrl($tile['url']) ?>">
-                    <span class="flex aspect-[4/5] items-center justify-center overflow-hidden bg-mist">
-                        <img class="w-[70%] mix-blend-multiply" src="<?= $escaper->escapeUrl($tile['image']) ?>"
-                             width="645" height="800" loading="lazy" alt="">
+                    <span class="block aspect-[4/5] overflow-hidden bg-mist">
+                        <img class="h-full w-full object-cover mix-blend-multiply" src="<?= $escaper->escapeUrl($tile['image']) ?>"
+                             width="800" height="1000" loading="lazy" alt="">
                     </span>
-                    <span class="mt-4 block text-lg font-medium [font-stretch:118%] group-hover:underline underline-offset-4">
+                    <span class="mt-3 block text-base md:text-lg font-medium [font-stretch:118%] group-hover:underline underline-offset-4">
                         <?= $escaper->escapeHtml($tile['title']) ?>
                     </span>
                 </a>

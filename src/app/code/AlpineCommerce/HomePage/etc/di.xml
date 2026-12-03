@@ -14,7 +14,23 @@
             <argument name="categoryId" xsi:type="number">37</argument>
         </arguments>
     </virtualType>
-    <type name="AlpineCommerce\HomePage\ViewModel\ProductTabs">
+    <virtualType name="AlpineCommerce\HomePage\Model\ProductSource\WinterEdit" type="AlpineCommerce\HomePage\Model\ProductSource\CategoryProducts">
+        <arguments>
+            <argument name="code" xsi:type="string">winter</argument>
+            <argument name="title" xsi:type="string">New this winter</argument>
+            <argument name="categoryId" xsi:type="number">38</argument>
+        </arguments>
+    </virtualType>
+    <!-- Home page: one curated rail (What's New holds the winter edit, see CurateWinterEdit). -->
+    <virtualType name="AlpineCommerce\HomePage\ViewModel\WinterEdit" type="AlpineCommerce\HomePage\ViewModel\ProductTabs">
+        <arguments>
+            <argument name="sources" xsi:type="array">
+                <item name="winter" xsi:type="object">AlpineCommerce\HomePage\Model\ProductSource\WinterEdit</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <!-- Tabbed variant (new, best sellers, on sale), available to any page layout. -->
+    <virtualType name="AlpineCommerce\HomePage\ViewModel\ShopTabs" type="AlpineCommerce\HomePage\ViewModel\ProductTabs">
         <arguments>
             <argument name="sources" xsi:type="array">
                 <item name="new" xsi:type="object">AlpineCommerce\HomePage\Model\ProductSource\NewArrivals</item>
@@ -22,5 +38,5 @@
                 <item name="sale" xsi:type="object">AlpineCommerce\HomePage\Model\ProductSource\OnSale</item>
             </argument>
         </arguments>
-    </type>
+    </virtualType>
 </config>
