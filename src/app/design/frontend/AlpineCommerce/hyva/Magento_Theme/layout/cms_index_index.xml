@@ -45,7 +45,7 @@
                     </argument>
                 </arguments>
             </block>
-            <block name="home.products" template="Magento_Theme::home/product-tabs.phtml" after="home.categories">
+            <block class="AlpineCommerce\HomePage\Block\Section" name="home.products" template="Magento_Theme::home/product-tabs.phtml" after="home.categories">
                 <arguments>
                     <argument name="view_model" xsi:type="object">AlpineCommerce\HomePage\ViewModel\ProductTabs</argument>
                 </arguments>

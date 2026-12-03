@@ -12,7 +12,8 @@ use Magento\Framework\Setup\Patch\DataPatchInterface;
 
 /**
  * Fills the "What's New" (newest products that have a picture) and "Sale" categories the home page tabs read, and keeps the
- * QA fixture products (SKU prefix TEST-) out of the catalog and search.
+ * QA fixture products (SKU prefix TEST-) out of the catalog and search. A category that does not exist
+ * (an install without the demo catalog) is skipped.
  * Run `bin/magento indexer:reindex` afterwards when indexers are on schedule.
  */
 class CurateHomeCatalog implements DataPatchInterface
@@ -132,7 +133,7 @@ class CurateHomeCatalog implements DataPatchInterface
      */
     private function assign(int $categoryId, array $productIds): void
     {
-        if ($productIds === []) {
+        if ($productIds === [] || !$this->categoryExists($categoryId)) {
             return;
         }
         $rows = [];
@@ -143,6 +144,17 @@ class CurateHomeCatalog implements DataPatchInterface
             $this->setup->getTable('catalog_category_product'),
             $rows,
             ['position']
+        );
+    }
+
+    private function categoryExists(int $categoryId): bool
+    {
+        $connection = $this->setup->getConnection();
+
+        return (bool) $connection->fetchOne(
+            $connection->select()
+                ->from($this->setup->getTable('catalog_category_entity'), 'entity_id')
+                ->where('entity_id = ?', $categoryId)
         );
     }
 

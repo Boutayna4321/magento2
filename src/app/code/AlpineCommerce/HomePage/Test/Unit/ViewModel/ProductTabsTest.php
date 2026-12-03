@@ -44,4 +44,31 @@ class ProductTabsTest extends TestCase
         (new ProductTabs(['new' => $this->source('new', 20)]))->getTabs(4);
         self::assertSame(['new' => 4], $this->requestedLimits);
     }
+
+    public function testIdentitiesTagEveryProductShownSoSavingOneRefreshesThePage(): void
+    {
+        $product = fn (int $id) => $this->createConfiguredMock(ProductInterface::class, ['getId' => $id]);
+        $source = function (string $code, array $products): ProductSourceInterface {
+            $source = $this->createMock(ProductSourceInterface::class);
+            $source->method('getCode')->willReturn($code);
+            $source->method('getProducts')->willReturn($products);
+            return $source;
+        };
+        $tabs = new ProductTabs([
+            'new' => $source('new', [$product(7), $product(9)]),
+            'sale' => $source('sale', [$product(9), $product(12)]),
+        ]);
+
+        self::assertSame(['cat_p_7', 'cat_p_9', 'cat_p_12'], $tabs->getIdentities());
+    }
+
+    public function testHomeBlockExposesItsViewModelIdentities(): void
+    {
+        $viewModel = $this->createMock(ProductTabs::class);
+        $viewModel->method('getIdentities')->willReturn(['cat_p_7']);
+        $block = (new \Magento\Framework\TestFramework\Unit\Helper\ObjectManager($this))
+            ->getObject(\AlpineCommerce\HomePage\Block\Section::class, ['data' => ['view_model' => $viewModel]]);
+
+        self::assertSame(['cat_p_7'], $block->getIdentities());
+    }
 }

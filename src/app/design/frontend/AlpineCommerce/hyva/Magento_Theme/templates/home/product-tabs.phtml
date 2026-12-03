@@ -66,12 +66,12 @@ $firstCode = $tabs[0]['code'];
 <section class="reveal home-products pb-16 md:pb-24" x-data="initHomeProductTabs" aria-labelledby="home-products-title">
     <h2 id="home-products-title" class="sr-only"><?= $escaper->escapeHtml(__('Featured products')) ?></h2>
     <div class="mb-8 flex items-end justify-between gap-6 border-b border-line">
-        <div class="flex gap-7 overflow-x-auto" role="tablist" aria-label="<?= $escaper->escapeHtmlAttr(__('Featured products')) ?>" @keydown="onKey">
+        <div class="-mx-1 flex gap-5 overflow-x-auto" role="tablist" aria-label="<?= $escaper->escapeHtmlAttr(__('Featured products')) ?>" @keydown="onKey">
             <?php foreach ($tabs as $tab): ?>
                 <?php $code = $tab['code'] ?>
                 <button type="button" role="tab" id="home-tab-<?= $escaper->escapeHtmlAttr($code) ?>" data-tab="<?= $escaper->escapeHtmlAttr($code) ?>"
                         aria-controls="home-panel-<?= $escaper->escapeHtmlAttr($code) ?>"
-                        class="-mb-px whitespace-nowrap border-b-2 pb-3 text-lg transition-colors"
+                        class="-mb-px whitespace-nowrap border-b-2 px-1 pb-3 pt-1 text-lg transition-colors focus-visible:outline-offset-[-2px]"
                         :class="isActive('<?= $escaper->escapeHtmlAttr($escaper->escapeJs($code)) ?>') ? 'border-granite text-granite' : 'border-transparent text-slate-ink hover:text-granite'"
                         :aria-selected="isActive('<?= $escaper->escapeHtmlAttr($escaper->escapeJs($code)) ?>')"
                         :tabindex="isActive('<?= $escaper->escapeHtmlAttr($escaper->escapeJs($code)) ?>') ? 0 : -1"
