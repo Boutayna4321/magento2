@@ -10,7 +10,7 @@ class VipRecalculationMessage extends AbstractExtensibleObject implements VipRec
 {
     public function getCustomerId(): ?int
     {
-        $value = $this->getData(self::KEY_CUSTOMER_ID);
+        $value = $this->_get(self::KEY_CUSTOMER_ID);
         return $value === null ? null : (int) $value;
     }
 
@@ -21,7 +21,7 @@ class VipRecalculationMessage extends AbstractExtensibleObject implements VipRec
 
     public function getScope(): string
     {
-        return (string) $this->getData(self::KEY_SCOPE);
+        return (string) $this->_get(self::KEY_SCOPE);
     }
 
     public function setScope(string $scope): VipRecalculationMessageInterface
@@ -31,7 +31,7 @@ class VipRecalculationMessage extends AbstractExtensibleObject implements VipRec
 
     public function getStoreId(): ?int
     {
-        $value = $this->getData(self::KEY_STORE_ID);
+        $value = $this->_get(self::KEY_STORE_ID);
         return $value === null ? null : (int) $value;
     }
 
@@ -42,7 +42,7 @@ class VipRecalculationMessage extends AbstractExtensibleObject implements VipRec
 
     public function getCorrelationId(): ?string
     {
-        return $this->getData(self::KEY_CORRELATION_ID);
+        return $this->_get(self::KEY_CORRELATION_ID);
     }
 
     public function setCorrelationId(?string $correlationId): VipRecalculationMessageInterface
@@ -52,7 +52,7 @@ class VipRecalculationMessage extends AbstractExtensibleObject implements VipRec
 
     public function getCreatedAt(): string
     {
-        return (string) $this->getData(self::KEY_CREATED_AT);
+        return (string) $this->_get(self::KEY_CREATED_AT);
     }
 
     public function setCreatedAt(string $createdAt): VipRecalculationMessageInterface

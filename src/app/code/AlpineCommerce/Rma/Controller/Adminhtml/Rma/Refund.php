@@ -3,10 +3,23 @@ declare(strict_types=1);
 
 namespace AlpineCommerce\Rma\Controller\Adminhtml\Rma;
 
+use AlpineCommerce\Rma\Api\RmaRepositoryInterface;
+use AlpineCommerce\Rma\Api\RmaServiceInterface;
+use Magento\Backend\App\Action\Context;
 use Magento\Framework\Controller\Result\Redirect;
+use Psr\Log\LoggerInterface;
 
 class Refund extends AbstractRma
 {
+    public function __construct(
+        Context $context,
+        RmaRepositoryInterface $rmaRepository,
+        LoggerInterface $logger,
+        private readonly RmaServiceInterface $rmaService
+    ) {
+        parent::__construct($context, $rmaRepository, $logger);
+    }
+
     public function execute(): Redirect
     {
         $rmaId = (int) $this->getRequest()->getParam('id');

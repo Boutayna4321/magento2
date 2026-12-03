@@ -3,6 +3,11 @@ declare(strict_types=1);
 
 namespace AlpineCommerce\PartialInvoice\Test\Unit\Service;
 
+use AlpineCommerce\AutoInvoice\Model\Data\InvoiceResult;
+use AlpineCommerce\AutoInvoice\Model\Data\InvoiceResultFactory;
+use Magento\Framework\Api\AttributeValueFactory;
+use Magento\Framework\Api\ExtensionAttributesFactory;
+use Magento\Sales\Model\Order;
 use AlpineCommerce\PartialInvoice\Api\Data\PartialInvoiceConfigInterface;
 use AlpineCommerce\PartialInvoice\Api\Data\PartialInvoiceConfigInterfaceFactory;
 use AlpineCommerce\PartialInvoice\Model\Data\PartialInvoiceConfig;
@@ -33,13 +38,35 @@ class PartialInvoiceServiceConfigTest extends TestCase
             ->getMock();
         $configFactory->method('create')->willReturnCallback(static fn (): PartialInvoiceConfig => new PartialInvoiceConfig());
 
+        $order = $this->createMock(Order::class);
+        $order->method('getStoreId')->willReturn(6);
+        $orders = $this->createMock(OrderRepositoryInterface::class);
+        $orders->method('get')->willReturn($order);
+        $resultFactory = $this->getMockBuilder(InvoiceResultFactory::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['create'])
+            ->getMock();
+        $resultFactory->method('create')->willReturnCallback(fn (): InvoiceResult => new InvoiceResult(
+            $this->createMock(ExtensionAttributesFactory::class),
+            $this->createMock(AttributeValueFactory::class)
+        ));
+
         return new PartialInvoiceService(
-            $this->createMock(OrderRepositoryInterface::class),
+            $orders,
             $this->createMock(InvoiceService::class),
             $scopeConfig,
             $this->createMock(LoggerInterface::class),
-            $configFactory
+            $configFactory,
+            $resultFactory
         );
+    }
+
+    public function testAnOrderInAStoreWithoutTheModuleIsReportedAsDisabled(): void
+    {
+        $result = $this->service([])->processOrder(15);
+
+        $this->assertSame(15, $result->getOrderId());
+        $this->assertSame('disabled', $result->getStatus());
     }
 
     public function testConfigIsADataObjectWithTheStoreValues(): void

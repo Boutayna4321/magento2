@@ -10,7 +10,7 @@ class CreditMemoMessage extends AbstractExtensibleObject implements CreditMemoMe
 {
     public function getOrderId(): int
     {
-        return (int) $this->getData(self::KEY_ORDER_ID);
+        return (int) $this->_get(self::KEY_ORDER_ID);
     }
 
     public function setOrderId(int $orderId): CreditMemoMessageInterface
@@ -20,7 +20,7 @@ class CreditMemoMessage extends AbstractExtensibleObject implements CreditMemoMe
 
     public function getStoreId(): int
     {
-        return (int) $this->getData(self::KEY_STORE_ID);
+        return (int) $this->_get(self::KEY_STORE_ID);
     }
 
     public function setStoreId(int $storeId): CreditMemoMessageInterface
@@ -30,7 +30,7 @@ class CreditMemoMessage extends AbstractExtensibleObject implements CreditMemoMe
 
     public function getCreatedAt(): string
     {
-        return (string) $this->getData(self::KEY_CREATED_AT);
+        return (string) $this->_get(self::KEY_CREATED_AT);
     }
 
     public function setCreatedAt(string $createdAt): CreditMemoMessageInterface
@@ -40,7 +40,7 @@ class CreditMemoMessage extends AbstractExtensibleObject implements CreditMemoMe
 
     public function getCorrelationId(): ?string
     {
-        return $this->getData(self::KEY_CORRELATION_ID);
+        return $this->_get(self::KEY_CORRELATION_ID);
     }
 
     public function setCorrelationId(?string $correlationId): CreditMemoMessageInterface
@@ -50,7 +50,7 @@ class CreditMemoMessage extends AbstractExtensibleObject implements CreditMemoMe
 
     public function getNotifyCustomer(): bool
     {
-        $value = $this->getData(self::KEY_NOTIFY_CUSTOMER);
+        $value = $this->_get(self::KEY_NOTIFY_CUSTOMER);
         return $value !== null ? (bool) $value : false;
     }
 
@@ -61,7 +61,7 @@ class CreditMemoMessage extends AbstractExtensibleObject implements CreditMemoMe
 
     public function getRefundShipping(): bool
     {
-        $value = $this->getData(self::KEY_REFUND_SHIPPING);
+        $value = $this->_get(self::KEY_REFUND_SHIPPING);
         return $value !== null ? (bool) $value : false;
     }
 

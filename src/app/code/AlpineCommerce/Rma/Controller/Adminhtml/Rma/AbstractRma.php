@@ -11,8 +11,10 @@ use AlpineCommerce\Rma\Api\Data\RmaInterface;
 use AlpineCommerce\Rma\Api\RmaRepositoryInterface;
 use Magento\Backend\App\Action;
 use Magento\Backend\App\Action\Context;
+use Magento\Framework\App\Request\Http as HttpRequest;
 use Magento\Framework\Controller\Result\Redirect;
 use Magento\Framework\Exception\NoSuchEntityException;
+use Magento\Framework\Phrase;
 use Psr\Log\LoggerInterface;
 
 abstract class AbstractRma extends Action
@@ -20,7 +22,7 @@ abstract class AbstractRma extends Action
     public function __construct(
         Context $context,
         private readonly RmaRepositoryInterface $rmaRepository,
-        private readonly LoggerInterface $logger
+        protected readonly LoggerInterface $logger
     ) {
         parent::__construct($context);
     }
@@ -30,7 +32,7 @@ abstract class AbstractRma extends Action
         return $this->_authorization->isAllowed('AlpineCommerce_Rma::rma');
     }
 
-    protected function changeStatus(int $rmaId, string $status, string $successMessage): Redirect
+    protected function changeStatus(int $rmaId, string $status, Phrase|string $successMessage): Redirect
     {
         $resultRedirect = $this->resultRedirectFactory->create();
 
@@ -60,6 +62,25 @@ abstract class AbstractRma extends Action
     protected function loadRmaIdFromRequest(): int
     {
         return (int) $this->getRequest()->getParam('id');
+    }
+
+    /**
+     * Actions that change a return answer only to a POST; anything else goes back to the list.
+     */
+    protected function requirePost(): ?Redirect
+    {
+        $request = $this->getRequest();
+        if ($request instanceof HttpRequest && $request->isPost()) {
+            return null;
+        }
+        $this->messageManager->addErrorMessage(__('This action must be submitted from the RMA page.'));
+
+        return $this->redirectToIndex();
+    }
+
+    protected function redirectToIndex(): Redirect
+    {
+        return $this->resultRedirectFactory->create()->setPath('*/*/index');
     }
 
     protected function invalidIdRedirect(): Redirect
