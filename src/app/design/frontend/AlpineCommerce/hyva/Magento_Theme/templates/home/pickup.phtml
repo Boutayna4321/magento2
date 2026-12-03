@@ -1,0 +1,90 @@
+<?php
+/**
+ * Store pickup split: photograph + store finder over the active stores (AlpineCommerce_StoreLocator).
+ * The search is client side: names, cities and postcodes, ignoring case and accents.
+ */
+declare(strict_types=1);
+
+use AlpineCommerce\HomePage\ViewModel\StoreFinder;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var HyvaCsp $hyvaCsp */
+/** @var StoreFinder $finder */
+$finder = $block->getData('view_model');
+$stores = $finder->getStores();
+if ($stores === []) {
+    return;
+}
+$allStoresUrl = $finder->getAllStoresUrl();
+?>
+<script>
+    function initHomeStoreFinder() {
+        const fold = (text) => text.normalize('NFD').replace(/\p{Mn}+/gu, '').toLowerCase().trim();
+        return {
+            query: '',
+            stores: <?= /* @noEscape */ json_encode($stores, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) ?>,
+            results() {
+                const needle = fold(this.query);
+                const found = needle === '' ? this.stores : this.stores.filter((store) => store.search.includes(needle));
+                return found.slice(0, 3);
+            },
+            hasQuery() {
+                return this.query.trim() !== '';
+            },
+            noResultText() {
+                return hyva.str('<?= $escaper->escapeJs(__('No store matches “%1”.')) ?>', this.query.trim());
+            }
+        };
+    }
+    window.addEventListener('alpine:init', () => Alpine.data('initHomeStoreFinder', initHomeStoreFinder), { once: true });
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+<section class="grid md:grid-cols-2 bg-mist" aria-labelledby="home-pickup-title">
+    <img class="h-72 w-full object-cover md:h-full" src="<?= $escaper->escapeUrl($block->getViewFileUrl('images/pickup.webp')) ?>"
+         width="1200" height="801" loading="lazy"
+         alt="<?= $escaper->escapeHtmlAttr(__('Two hikers on a mountain trail')) ?>">
+    <div class="reveal px-6 py-16 md:px-16 lg:px-20 md:py-24" x-data="initHomeStoreFinder">
+        <h2 id="home-pickup-title" class="max-w-[14ch] text-3xl md:text-4xl leading-tight">
+            <?= $escaper->escapeHtml(__('Order online, collect in store.')) ?>
+        </h2>
+        <p class="mt-5 max-w-[44ch] text-lg text-slate-ink">
+            <?= $escaper->escapeHtml(__('At checkout we only offer the shops that have your whole basket in stock. Pickup is free.')) ?>
+        </p>
+        <form class="mt-8 flex max-w-md" role="search" @submit.prevent>
+            <label for="home-store-query" class="sr-only"><?= $escaper->escapeHtml(__('City or postcode')) ?></label>
+            <input id="home-store-query" type="search" class="form-input h-12 flex-1 rounded-r-none border-r-0 bg-white"
+                   placeholder="<?= $escaper->escapeHtmlAttr(__('City or postcode')) ?>"
+                   autocomplete="off" x-model="query" aria-controls="home-store-results">
+            <a class="btn btn-secondary h-12 shrink-0 whitespace-nowrap rounded-l-none px-6" href="<?= $escaper->escapeUrl($allStoresUrl) ?>">
+                <?= $escaper->escapeHtml(__('All stores')) ?>
+            </a>
+        </form>
+        <ul id="home-store-results" class="mt-8 max-w-md" aria-live="polite">
+            <template x-for="store in results()" :key="store.name">
+                <li class="border-t border-[#d3dad9] py-4 text-sm">
+                    <span class="block text-base font-medium" x-text="store.name"></span>
+                    <span class="block text-slate-ink" x-text="store.address"></span>
+                    <span class="block text-glacier" x-show="store.hours" x-text="store.hours"></span>
+                </li>
+            </template>
+            <li class="border-t border-[#d3dad9] py-4 text-sm" x-show="hasQuery() && results().length === 0" x-cloak>
+                <span x-text="noResultText()"></span>
+                <a class="link-underline ml-1" href="<?= $escaper->escapeUrl($allStoresUrl) ?>"><?= $escaper->escapeHtml(__('See all stores')) ?></a>
+            </li>
+        </ul>
+        <noscript>
+            <ul class="mt-8 max-w-md">
+                <?php foreach (array_slice($stores, 0, 3) as $store): ?>
+                    <li class="border-t border-[#d3dad9] py-4 text-sm">
+                        <span class="block text-base font-medium"><?= $escaper->escapeHtml($store['name']) ?></span>
+                        <span class="text-slate-ink"><?= $escaper->escapeHtml($store['address']) ?></span>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </noscript>
+    </div>
+</section>

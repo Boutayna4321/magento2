@@ -5,9 +5,44 @@
 ![PHP](https://img.shields.io/badge/PHP-8.2-777BB4)
 ![Hyvä](https://img.shields.io/badge/Hyv%C3%A4-1.5.2-0A6EBD)
 
-AlpineCommerce is a multi-store e-commerce platform built on **Magento 2.4.8**
-(Adobe Commerce Open Source), with 20 custom modules. It also serves as a
-documented reference for learning Magento 2 development.
+A multi-store **Magento 2.4.8** shop with a **Hyvä** storefront and **21 custom modules**, built to show
+how a Magento 2 project is done end to end: modules written the Magento way, a custom theme, checkout
+integrations, admin tooling, translations, tests and CI.
+
+The storefront is a fictional outdoor brand, **Cordée**, selling in 15 store views (English, French,
+German, Spanish, Italian and more) with Luma sample data as the catalog.
+
+![Cordée home page on desktop](docs/images/home-desktop.jpg)
+
+| Home page, mobile, French store | Category page | Product page |
+|---|---|---|
+| ![Mobile home page in French](docs/images/home-mobile-fr.jpg) | ![Men's jackets category](docs/images/category.jpg) | ![Product page](docs/images/product.jpg) |
+
+<details>
+<summary>Full home page</summary>
+
+![Full home page](docs/images/home-full.jpg)
+
+</details>
+
+## What this project demonstrates
+
+| Magento 2 practice | Where to look |
+|---|---|
+| Service contracts: `Api/` interfaces, data interfaces and repositories (17 modules) | [`StoreLocator/Api`](src/app/code/AlpineCommerce/StoreLocator/Api/StoreRepositoryInterface.php) |
+| REST API declared in `webapi.xml`, with ACL (16 modules) | [`HealthCheck/etc/webapi.xml`](src/app/code/AlpineCommerce/HealthCheck/etc/webapi.xml) |
+| Declarative schema (`db_schema.xml`) and data patches | [`HomePage/Setup/Patch/Data`](src/app/code/AlpineCommerce/HomePage/Setup/Patch/Data) |
+| Dependency injection: plugins, preferences, virtual types | [`StorePickup/etc/di.xml`](src/app/code/AlpineCommerce/StorePickup/etc/di.xml), [`HomePage/etc/di.xml`](src/app/code/AlpineCommerce/HomePage/etc/di.xml) |
+| Events and observers | [`AutoInvoice/etc/events.xml`](src/app/code/AlpineCommerce/AutoInvoice/etc/events.xml) |
+| Message queues: publisher, topology, consumer | [`AutoInvoice/Model/Queue`](src/app/code/AlpineCommerce/AutoInvoice/Model/Queue/InvoiceConsumer.php) |
+| Checkout: a custom shipping carrier (store pickup) and a quote total (loyalty discount) | [`StorePickup/Model/Carrier`](src/app/code/AlpineCommerce/StorePickup/Model/Carrier/StorePickup.php), [`LoyaltyProgram/etc/sales.xml`](src/app/code/AlpineCommerce/LoyaltyProgram/etc/sales.xml) |
+| Admin: UI component grids and forms, menus, ACL (14 grids) | [`CustomerGrid/view/adminhtml/ui_component`](src/app/code/AlpineCommerce/CustomerGrid/view/adminhtml/ui_component/customer_listing.xml) |
+| CLI commands and cron | [`Gdpr/Console/Command`](src/app/code/AlpineCommerce/Gdpr/Console/Command/GdprExportCommand.php), [`CustomerCare/etc/crontab.xml`](src/app/code/AlpineCommerce/CustomerCare/etc/crontab.xml) |
+| Hyvä theme: Tailwind v4 tokens, Alpine.js components (CSP-compatible), view models instead of blocks | [`hyva/web/tailwind`](src/app/design/frontend/AlpineCommerce/hyva/web/tailwind/alpinecommerce.css), [`home` templates](src/app/design/frontend/AlpineCommerce/hyva/Magento_Theme/templates/home) |
+| Full-page cache: per-customer state through HTTP context, cache tags through `IdentityInterface` | [`HomePage/ViewModel/Club.php`](src/app/code/AlpineCommerce/HomePage/ViewModel/Club.php), [`HomePage/Block/Section.php`](src/app/code/AlpineCommerce/HomePage/Block/Section.php) |
+| Multi-store and i18n: 15 store views, translation CSVs per module and theme, hreflang | [`hyva/i18n`](src/app/design/frontend/AlpineCommerce/hyva/i18n), [`Hreflang`](src/app/code/AlpineCommerce/Hreflang) |
+| Security: output escaping, form protection with Cloudflare Turnstile, GDPR export and erase | [`Turnstile`](src/app/code/AlpineCommerce/Turnstile), [`Gdpr`](src/app/code/AlpineCommerce/Gdpr) |
+| Tests and quality: ~300 PHPUnit unit tests, integration tests, Magento coding standard, CI on every pull request | [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
 
 ## Tech stack
 
@@ -142,13 +177,14 @@ All modules live in [`src/app/code/AlpineCommerce/`](src/app/code/AlpineCommerce
 | Orders | AutoInvoice | [AUTO_INVOICE.md](docs/modules/AUTO_INVOICE.md) | Complete |
 | Orders | PartialInvoice | [PARTIAL_INVOICE.md](docs/modules/PARTIAL_INVOICE.md) | Complete |
 | Orders | CreditMemo | [CREDIT_MEMO.md](docs/modules/CREDIT_MEMO.md) | Complete |
-| Orders | Rma | [RMA.md](docs/modules/RMA.md) | Complete |
+| Orders | Rma | [RMA.md](docs/modules/RMA.md) | Admin side complete; the customer return page is not wired yet |
 | Store | StoreSetup | [STORE_SETUP.md](docs/modules/STORE_SETUP.md) | Stable |
 | Store | StorePickup | [STORE_PICKUP.md](docs/modules/STORE_PICKUP.md) | Complete |
 | Store | StoreLocator | [STORE_LOCATOR.md](docs/modules/STORE_LOCATOR.md) | Complete |
 | Store | EuVat | [EU_VAT.md](docs/modules/EU_VAT.md) | Complete |
 | SEO | Hreflang | [HREFLANG.md](docs/modules/HREFLANG.md) | Complete |
 | Security | Turnstile | [TURNSTILE.md](docs/modules/TURNSTILE.md) | Stable |
+| Storefront | HomePage | — (home page data: product rail, store finder, journal, club) | Stable |
 | Operations | HealthCheck | — (`GET /V1/alpinecommerce/health`, `GET /V1/alpinecommerce/metrics`) | Enabled, not documented yet |
 
 **Stable**: released and in use. **Complete**: feature-complete, recently finalized.

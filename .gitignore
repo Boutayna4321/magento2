@@ -69,3 +69,4 @@ src/pub/probe_which_tree.txt
 
 # Node dependencies of Hyvä Tailwind builds
 node_modules/
+.superpowers/

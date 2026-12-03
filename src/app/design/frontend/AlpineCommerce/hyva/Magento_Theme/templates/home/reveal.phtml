@@ -1,0 +1,30 @@
+<?php
+/**
+ * Reveals ".reveal" sections once, when they scroll into view. Without IntersectionObserver
+ * (or with reduced motion, handled in CSS) everything is simply visible.
+ */
+declare(strict_types=1);
+
+use Hyva\Theme\ViewModel\HyvaCsp;
+
+/** @var HyvaCsp $hyvaCsp */
+?>
+<script>
+    (() => {
+        const sections = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+            sections.forEach((el) => el.classList.add('is-visible'));
+            return;
+        }
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 });
+        sections.forEach((el) => observer.observe(el));
+    })();
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>

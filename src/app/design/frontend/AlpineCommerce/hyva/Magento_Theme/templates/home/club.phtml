@@ -1,0 +1,42 @@
+<?php
+/**
+ * AlpineClub band (AlpineCommerce_LoyaltyProgram): the earning rule as the code applies it.
+ */
+declare(strict_types=1);
+
+use AlpineCommerce\HomePage\ViewModel\Club;
+use Magento\Framework\Escaper;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\ProductPrice;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+/** @var Club $club */
+$club = $block->getData('view_model');
+$cta = $club->getCta();
+$productPrice = $viewModels->require(ProductPrice::class);
+$spend = $productPrice->format($club->getSpendPerPoint(), false);
+$value = $productPrice->format($club->getPointValue(), false);
+$photo = $block->getViewFileUrl('images/club.webp');
+$photoSmall = $block->getViewFileUrl('images/club-sm.webp');
+?>
+<section class="relative isolate overflow-hidden bg-[#2a2d3a] py-28 md:py-40 text-white" aria-labelledby="home-club-title">
+    <img class="absolute inset-0 -z-10 h-full w-full object-cover"
+         src="<?= $escaper->escapeUrl($photo) ?>"
+         srcset="<?= $escaper->escapeUrl($photoSmall) ?> 1000w, <?= $escaper->escapeUrl($photo) ?> 2400w"
+         sizes="100vw" width="2400" height="1600" loading="lazy" alt="">
+    <div class="absolute inset-0 -z-10 bg-[#141a1e]/45" aria-hidden="true"></div>
+    <div class="reveal container">
+        <h2 id="home-club-title" class="max-w-[16ch] text-4xl md:text-6xl leading-[1.05] font-normal">
+            <?= $escaper->escapeHtml(__('The Cordée Club rewards every trip.')) ?>
+        </h2>
+        <p class="mt-5 max-w-[48ch] text-lg text-white/90">
+            <?= $escaper->escapeHtml(__('Earn one point for every %1 you spend. Each point takes %2 off a later order, straight from the checkout.', $spend, $value)) ?>
+        </p>
+        <a class="btn mt-8 h-12 px-7 bg-white text-granite border-white hover:bg-mist" href="<?= $escaper->escapeUrl($cta['url']) ?>">
+            <?= $escaper->escapeHtml($cta['label']) ?>
+        </a>
+    </div>
+</section>

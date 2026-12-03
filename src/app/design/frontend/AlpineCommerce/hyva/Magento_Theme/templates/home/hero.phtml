@@ -1,0 +1,41 @@
+<?php
+/**
+ * Home hero: full-height mountain photograph, the season's line and one call to action.
+ */
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+$photo = $block->getViewFileUrl('images/hero.webp');
+$photoSmall = $block->getViewFileUrl('images/hero-sm.webp');
+?>
+<section class="relative isolate overflow-hidden bg-glacier text-white" aria-labelledby="home-hero-title">
+    <img class="hero-photo absolute inset-0 -z-10 h-full w-full object-cover object-[center_60%]"
+         src="<?= $escaper->escapeUrl($photo) ?>"
+         srcset="<?= $escaper->escapeUrl($photoSmall) ?> 1000w, <?= $escaper->escapeUrl($photo) ?> 2400w"
+         sizes="100vw" width="2400" height="1590" alt="" fetchpriority="high">
+    <div class="absolute inset-0 -z-10 bg-gradient-to-b from-transparent from-40% to-[#121c1e]/60" aria-hidden="true"></div>
+    <div class="container flex min-h-[560px] h-[calc(100svh-7.5rem)] max-h-[880px] flex-col justify-end pb-14 md:pb-20">
+        <div class="hero-rise max-w-4xl">
+            <h1 id="home-hero-title" class="text-[2.9rem] sm:text-6xl md:text-7xl xl:text-8xl leading-[0.95] font-normal">
+                <?= $escaper->escapeHtml(__('Head for higher ground.')) ?>
+            </h1>
+            <p class="mt-6 max-w-[46ch] text-lg text-white/90">
+                <?= $escaper->escapeHtml(__('Shells, fleeces and packs for the cold side of the mountain.')) ?>
+            </p>
+            <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+                <a class="btn h-12 px-7 bg-white text-granite border-white hover:bg-mist"
+                   href="<?= $escaper->escapeUrl($block->getUrl('catalog/category/view', ['id' => 38])) ?>">
+                    <?= $escaper->escapeHtml(__('Discover the winter collection')) ?>
+                </a>
+                <a class="link-underline text-white"
+                   href="<?= $escaper->escapeUrl($block->getUrl('store-locator')) ?>">
+                    <?= $escaper->escapeHtml(__('Find a store')) ?>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

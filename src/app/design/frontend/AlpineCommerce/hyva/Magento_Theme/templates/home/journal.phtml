@@ -1,0 +1,48 @@
+<?php
+/**
+ * Home "Journal": latest blog articles (AlpineCommerce_Blog) via AlpineCommerce\HomePage\ViewModel\Journal.
+ */
+declare(strict_types=1);
+
+use AlpineCommerce\HomePage\ViewModel\Journal;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var Journal $journal */
+$journal = $block->getData('view_model');
+$posts = $journal->getLatestPosts(3);
+if ($posts === []) {
+    return;
+}
+?>
+<section class="reveal container py-16 md:py-24" aria-labelledby="home-journal-title">
+    <div class="mb-8 md:mb-10 flex items-baseline justify-between gap-6">
+        <h2 id="home-journal-title" class="text-3xl md:text-4xl"><?= $escaper->escapeHtml(__('Journal')) ?></h2>
+        <a class="link-underline text-sm" href="<?= $escaper->escapeUrl($journal->getBlogUrl()) ?>">
+            <?= $escaper->escapeHtml(__('All articles')) ?>
+        </a>
+    </div>
+    <ul class="grid gap-10 md:grid-cols-3 md:gap-6">
+        <?php foreach ($posts as $post): ?>
+            <li>
+                <a class="zoom-on-hover group block" href="<?= $escaper->escapeUrl($post['url']) ?>">
+                    <span class="block aspect-[3/2] overflow-hidden bg-mist">
+                        <img class="h-full w-full object-cover" src="<?= $escaper->escapeUrl($post['image']) ?>"
+                             width="1000" height="667" loading="lazy" alt="">
+                    </span>
+                    <span class="mt-4 block text-xl leading-snug font-medium [font-stretch:110%] group-hover:underline underline-offset-4">
+                        <?= $escaper->escapeHtml($post['title']) ?>
+                    </span>
+                    <span class="mt-2 block text-sm text-slate-ink">
+                        <?= $escaper->escapeHtml(__('%1 min read', $post['minutes'])) ?>
+                        <?php if ($post['date'] !== ''): ?>
+                            <span class="mx-1.5 text-line" aria-hidden="true">|</span><time><?= $escaper->escapeHtml($post['date']) ?></time>
+                        <?php endif; ?>
+                    </span>
+                </a>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</section>

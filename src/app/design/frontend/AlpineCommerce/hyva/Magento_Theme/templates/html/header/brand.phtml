@@ -1,0 +1,21 @@
+<?php
+/**
+ * Cordée wordmark: rope-team mark (two peaks joined by one line) + name set in the theme font.
+ */
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Theme\Block\Html\Header\Logo;
+
+/** @var Logo $block */
+/** @var Escaper $escaper */
+?>
+<a class="inline-flex items-center gap-3 py-2 text-granite no-underline"
+   href="<?= $escaper->escapeUrl($block->getUrl('')) ?>"
+   aria-label="<?= $escaper->escapeHtmlAttr(__('Cordée, go to the home page')) ?>">
+    <svg viewBox="0 0 40 24" width="34" height="20" aria-hidden="true" class="shrink-0 text-glacier">
+        <path d="M2 21 13 5l7 9 5-6 13 13" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linejoin="miter" stroke-linecap="square"/>
+    </svg>
+    <span class="text-[1.35rem] leading-none font-semibold uppercase tracking-[0.22em] [font-stretch:112%]">Cordée</span>
+</a>

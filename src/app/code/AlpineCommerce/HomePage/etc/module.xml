@@ -1,0 +1,13 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:Module/etc/module.xsd">
+    <module name="AlpineCommerce_HomePage">
+        <sequence>
+            <module name="Magento_Catalog"/>
+            <module name="Magento_Newsletter"/>
+            <module name="AlpineCommerce_StoreLocator"/>
+            <module name="AlpineCommerce_Blog"/>
+            <module name="AlpineCommerce_LoyaltyProgram"/>
+            <module name="AlpineCommerce_ProductLabels"/>
+        </sequence>
+    </module>
+</config>

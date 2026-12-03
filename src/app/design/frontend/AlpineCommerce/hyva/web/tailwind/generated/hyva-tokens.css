@@ -4,9 +4,14 @@
  */
 
 @theme {
-	--color-primary: oklch(46% 0.2 265);
-	--color-secondary: oklch(53% 0.15 150);
+	--color-primary-lighter: #3f6166;
+	--color-primary: #2f4a4e;
+	--color-primary-darker: #223639;
+	--color-secondary-lighter: #343e42;
+	--color-secondary: #1c2326;
+	--color-secondary-darker: #111517;
 	--color-on-primary: #fff;
 	--color-on-secondary: #fff;
+	--color-bg: #fff;
 
 }
