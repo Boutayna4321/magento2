@@ -54,7 +54,7 @@ jobs:
         with:
           php-version: '8.2'
       - run: composer validate --no-check-publish --no-check-lock --no-interaction --working-dir=src
-      - name: Composer security audit (informational: reports advisories in Magento dependencies)
+      - name: 'Composer security audit (informational: reports advisories in Magento dependencies)'
         run: composer audit --locked --no-interaction --working-dir=src
         continue-on-error: true
 
