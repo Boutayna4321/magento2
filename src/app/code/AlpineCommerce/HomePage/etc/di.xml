@@ -29,6 +29,21 @@
             </argument>
         </arguments>
     </virtualType>
+    <!-- Women / Men buttons of the home rail (root categories of the demo catalog). -->
+    <virtualType name="AlpineCommerce\HomePage\ViewModel\GenderFilters" type="AlpineCommerce\HomePage\ViewModel\RailFilters">
+        <arguments>
+            <argument name="groups" xsi:type="array">
+                <item name="women" xsi:type="array">
+                    <item name="title" xsi:type="string">Women</item>
+                    <item name="category_id" xsi:type="number">20</item>
+                </item>
+                <item name="men" xsi:type="array">
+                    <item name="title" xsi:type="string">Men</item>
+                    <item name="category_id" xsi:type="number">11</item>
+                </item>
+            </argument>
+        </arguments>
+    </virtualType>
     <!-- Tabbed variant (new, best sellers, on sale), available to any page layout. -->
     <virtualType name="AlpineCommerce\HomePage\ViewModel\ShopTabs" type="AlpineCommerce\HomePage\ViewModel\ProductTabs">
         <arguments>

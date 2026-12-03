@@ -12,7 +12,7 @@ use Magento\Framework\View\Element\Template;
 /** @var Escaper $escaper */
 /** @var ProductTabs $winterEdit same view model and limit as the rail below, so it is loaded once */
 $winterEdit = $block->getData('view_model');
-$collectionUrl = $winterEdit->getTabs(8)[0]['url'] ?? $block->getUrl('catalog/category/view', ['id' => 38]);
+$collectionUrl = $winterEdit->getTabs(12)[0]['url'] ?? $block->getUrl('catalog/category/view', ['id' => 38]);
 $photo = $block->getViewFileUrl('images/hero.webp');
 $photoSmall = $block->getViewFileUrl('images/hero-sm.webp');
 ?>

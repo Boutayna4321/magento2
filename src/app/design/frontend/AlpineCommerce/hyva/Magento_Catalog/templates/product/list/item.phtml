@@ -1,7 +1,8 @@
 <?php
 /**
  * Hyvä Themes - https://hyva.io
- * AlpineCommerce: copy of the Hyvä default item, adds product label flags over the image.
+ * AlpineCommerce: copy of the Hyvä default item, adds product label flags over the image and the
+ * material under the name.
  * Copyright © Hyvä Themes. All rights reserved.
  * See COPYING.txt for license details.
  */
@@ -142,6 +143,15 @@ $labelsHtml = $labelsBlock->getLabelsHtml($product);
                 <?= /* @noEscape */ $productName ?>
             </a>
         </div>
+        <?php
+        // AlpineCommerce: the material under the name, two values at most ("Nylon, Polyester").
+        $materials = array_slice(array_filter((array) $product->getAttributeText('material')), 0, 2);
+        ?>
+        <?php if ($materials !== []): ?>
+            <p class="product-item-material">
+                <?= $escaper->escapeHtml(html_entity_decode(implode(', ', $materials), ENT_QUOTES | ENT_HTML5)) ?>
+            </p>
+        <?php endif; ?>
 
         <?php if (!$hideRatingSummary): ?>
         <div class="py-1 mx-auto <?= $viewIsGrid ? '' : 'md:mx-0 md:w-auto' ?>">
