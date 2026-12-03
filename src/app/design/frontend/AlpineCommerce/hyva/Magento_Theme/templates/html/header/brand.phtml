@@ -1,0 +1,20 @@
+<?php
+/**
+ * AlpineCommerce wordmark: mountain mark + name set in the theme font (an <img> logo cannot use web fonts).
+ */
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Theme\Block\Html\Header\Logo;
+
+/** @var Logo $block */
+/** @var Escaper $escaper */
+?>
+<a class="inline-flex items-center gap-2.5 py-2 text-granite no-underline"
+   href="<?= $escaper->escapeUrl($block->getUrl('')) ?>"
+   aria-label="<?= $escaper->escapeHtmlAttr(__('AlpineCommerce, go to the home page')) ?>">
+    <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" class="shrink-0">
+        <path d="M1 28 12 8l6 10 4-6 9 16Z" fill="currentColor" class="text-glacier"/>
+    </svg>
+    <span class="text-xl font-semibold tracking-tight [font-stretch:125%]">AlpineCommerce</span>
+</a>

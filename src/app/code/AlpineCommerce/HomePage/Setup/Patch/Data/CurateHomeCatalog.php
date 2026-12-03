@@ -5,11 +5,13 @@ namespace AlpineCommerce\HomePage\Setup\Patch\Data;
 
 use Magento\Catalog\Model\Product\Visibility;
 use Magento\Eav\Model\Config as EavConfig;
+use Magento\Framework\App\Filesystem\DirectoryList;
+use Magento\Framework\Filesystem;
 use Magento\Framework\Setup\ModuleDataSetupInterface;
 use Magento\Framework\Setup\Patch\DataPatchInterface;
 
 /**
- * Fills the "What's New" and "Sale" categories the home page tabs read, and keeps the
+ * Fills the "What's New" (newest products that have a picture) and "Sale" categories the home page tabs read, and keeps the
  * QA fixture products (SKU prefix TEST-) out of the catalog and search.
  * Run `bin/magento indexer:reindex` afterwards when indexers are on schedule.
  */
@@ -25,7 +27,8 @@ class CurateHomeCatalog implements DataPatchInterface
 
     public function __construct(
         private readonly ModuleDataSetupInterface $setup,
-        private readonly EavConfig $eavConfig
+        private readonly EavConfig $eavConfig,
+        private readonly Filesystem $filesystem
     ) {
     }
 
@@ -57,26 +60,45 @@ class CurateHomeCatalog implements DataPatchInterface
     }
 
     /**
+     * Newest catalog-visible products whose main image file is present in pub/media.
+     *
      * @return int[]
      */
     private function newestVisibleProductIds(): array
     {
         $connection = $this->setup->getConnection();
-
-        return array_map('intval', $connection->fetchCol(
+        $rows = $connection->fetchPairs(
             $connection->select()
-                ->from(['e' => $this->setup->getTable('catalog_product_entity')], 'entity_id')
+                ->from(['e' => $this->setup->getTable('catalog_product_entity')], ['entity_id'])
                 ->join(
                     ['v' => $this->setup->getTable('catalog_product_entity_int')],
                     'v.entity_id = e.entity_id AND v.store_id = 0 AND v.attribute_id = ' . $this->attributeId('visibility'),
                     []
                 )
+                ->join(
+                    ['i' => $this->setup->getTable('catalog_product_entity_varchar')],
+                    'i.entity_id = e.entity_id AND i.store_id = 0 AND i.attribute_id = ' . $this->attributeId('image'),
+                    ['image' => 'i.value']
+                )
                 ->where('v.value IN (?)', [Visibility::VISIBILITY_IN_CATALOG, Visibility::VISIBILITY_BOTH])
                 ->where('e.sku NOT LIKE ?', self::QA_SKU_PREFIX . '%')
+                ->where("i.value IS NOT NULL AND i.value <> 'no_selection'")
                 ->order('e.created_at DESC')
                 ->order('e.entity_id DESC')
-                ->limit(self::NEW_PRODUCTS)
-        ));
+        );
+
+        $media = $this->filesystem->getDirectoryRead(DirectoryList::MEDIA);
+        $ids = [];
+        foreach ($rows as $id => $image) {
+            if ($media->isFile('catalog/product' . $image)) {
+                $ids[] = (int) $id;
+            }
+            if (count($ids) === self::NEW_PRODUCTS) {
+                break;
+            }
+        }
+
+        return $ids;
     }
 
     /**

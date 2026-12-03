@@ -1,0 +1,39 @@
+<?php
+/**
+ * Home category tiles (AlpineCommerce\HomePage\ViewModel\CategoryTiles).
+ */
+declare(strict_types=1);
+
+use AlpineCommerce\HomePage\ViewModel\CategoryTiles;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var CategoryTiles $tilesViewModel */
+$tilesViewModel = $block->getData('view_model');
+$tiles = $tilesViewModel->getTiles((array) $block->getData('tiles'));
+if ($tiles === []) {
+    return;
+}
+?>
+<section class="reveal py-16 md:py-24" aria-labelledby="home-categories-title">
+    <h2 id="home-categories-title" class="text-3xl md:text-4xl mb-8 md:mb-10">
+        <?= $escaper->escapeHtml(__('Shop by category')) ?>
+    </h2>
+    <ul class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
+        <?php foreach ($tiles as $tile): ?>
+            <li>
+                <a class="zoom-on-hover group block" href="<?= $escaper->escapeUrl($tile['url']) ?>">
+                    <span class="flex aspect-[4/5] items-center justify-center overflow-hidden bg-mist">
+                        <img class="w-[70%] mix-blend-multiply" src="<?= $escaper->escapeUrl($tile['image']) ?>"
+                             width="645" height="800" loading="lazy" alt="">
+                    </span>
+                    <span class="mt-4 block text-lg font-medium [font-stretch:118%] group-hover:underline underline-offset-4">
+                        <?= $escaper->escapeHtml($tile['title']) ?>
+                    </span>
+                </a>
+            </li>
+        <?php endforeach; ?>
+    </ul>
+</section>

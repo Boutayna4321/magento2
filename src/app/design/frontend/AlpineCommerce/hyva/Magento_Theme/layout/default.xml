@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * AlpineCommerce Hyvä child theme: brand logo, utility bar, store locator link.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceContainer name="header.container">
+            <block name="alpine.utility.bar" template="Magento_Theme::html/utility-bar.phtml" before="header-content"/>
+        </referenceContainer>
+        <referenceBlock name="logo" template="Magento_Theme::html/header/brand.phtml"/>
+        <referenceContainer name="header-content.additional">
+            <block name="alpine.header.stores" template="Magento_Theme::html/header/store-locator-link.phtml"/>
+        </referenceContainer>
+    </body>
+</page>

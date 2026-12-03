@@ -1,100 +1,50 @@
 <?php
 /**
- * Hyvä Themes - https://hyva.io
- * Copyright © Hyvä Themes. All rights reserved.
- * See COPYING.txt for license details.
+ * AlpineCommerce footer links: shop, help (FAQ, orders, stores, contact) and legal pages (AlpineCommerce_LegalPages).
  */
-
 declare(strict_types=1);
 
-use Hyva\Theme\Model\ViewModelRegistry;
-use Hyva\Theme\ViewModel\Customer;
-use Hyva\Theme\ViewModel\StoreConfig;
 use Magento\Framework\Escaper;
 use Magento\Framework\View\Element\Template;
 
 /** @var Template $block */
 /** @var Escaper $escaper */
-/** @var ViewModelRegistry $viewModels */
 
-/** @var Customer $customer */
-$customer = $viewModels->require(Customer::class);
-/** @var StoreConfig $storeConfig */
-$storeConfig = $viewModels->require(StoreConfig::class);
+$columns = [
+    ['title' => __('Shop'), 'label' => __('Shop menu'), 'links' => [
+        [__('Women'), $block->getUrl('catalog/category/view', ['id' => 20])],
+        [__('Men'), $block->getUrl('catalog/category/view', ['id' => 11])],
+        [__('Gear'), $block->getUrl('catalog/category/view', ['id' => 3])],
+        [__('New in'), $block->getUrl('catalog/category/view', ['id' => 38])],
+    ]],
+    ['title' => __('Help'), 'label' => __('Help menu'), 'links' => [
+        [__('FAQ'), $block->getUrl('faq')],
+        [__('My orders'), $block->getUrl('sales/order/history')],
+        [__('Our stores'), $block->getUrl('store-locator')],
+        [__('Contact us'), $block->getUrl('contact')],
+    ]],
+    ['title' => __('Legal'), 'label' => __('Legal menu'), 'links' => [
+        [__('Legal notice'), $block->getUrl('legal/index/view', ['url_key' => 'mentions-legales'])],
+        [__('Terms of sale'), $block->getUrl('legal/index/view', ['url_key' => 'conditions-generales-de-vente'])],
+        [__('Return policy'), $block->getUrl('legal/index/view', ['url_key' => 'politique-de-retour'])],
+        [__('Privacy'), $block->getUrl('legal/index/view', ['url_key' => 'privacy'])],
+    ]],
+];
 ?>
-<div class="md:w-1/2 w-full flex flex-wrap pr-4">
-    <div class="w-full grid grid-cols-1 sm:grid-cols-2 gap-8 xl:col-span-2">
-        <nav aria-label="<?= $escaper->escapeHtmlAttr(__('Company Menu')) ?>">
-            <h2 class="text-md leading-5 font-semibold tracking-wider uppercase">
-                <?= $escaper->escapeHtml(__('Company')) ?>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-8">
+    <?php foreach ($columns as $column): ?>
+        <nav aria-label="<?= $escaper->escapeHtmlAttr($column['label']) ?>">
+            <h2 class="text-base font-medium [font-stretch:100%] tracking-normal">
+                <?= $escaper->escapeHtml($column['title']) ?>
             </h2>
-            <ul class="mt-4">
-                <li>
-                    <a href="<?= $escaper->escapeUrl($block->getUrl('', ['_direct' => 'about-us'])) ?>"
-                       class="text-base leading-6">
-                        <?= $escaper->escapeHtml(__('About us')) ?>
-                    </a>
-                </li>
-                <li class="mt-4">
-                    <a href="<?= $escaper->escapeUrl($block->getUrl('customer/account')) ?>"
-                       class="text-base leading-6">
-                        <?= $escaper->escapeHtml(__('My Account')) ?>
-                    </a>
-                </li>
-                <?php if (!$customer->customerLoggedIn()): ?>
-                    <li class="mt-4">
-                        <a href="<?= $escaper->escapeUrl($block->getUrl('sales/guest/form')) ?>"
-                           class="text-base leading-6">
-                            <?= $escaper->escapeHtml(__('Orders and Returns')) ?>
-                        </a>
+            <ul class="mt-4 space-y-3 text-sm text-slate-ink">
+                <?php foreach ($column['links'] as [$label, $url]): ?>
+                    <li>
+                        <a class="hover:text-granite hover:underline underline-offset-4"
+                           href="<?= $escaper->escapeUrl($url) ?>"><?= $escaper->escapeHtml($label) ?></a>
                     </li>
-                <?php endif; ?>
-                <?php if ($storeConfig->getStoreConfig('catalog/seo/search_terms')): ?>
-                    <li class="mt-4">
-                        <a href="<?= $escaper->escapeUrl($block->getUrl('search/term/popular')) ?>"
-                           class="text-base leading-6">
-                            <?= $escaper->escapeHtml(__('Search Terms')) ?>
-                        </a>
-                    </li>
-                <?php endif; ?>
-                <li class="mt-4">
-                    <a href="<?= $escaper->escapeUrl($block->getUrl('contact')) ?>"
-                       class="text-base leading-6">
-                        <?= $escaper->escapeHtml(__('Contact')) ?>
-                    </a>
-                </li>
+                <?php endforeach; ?>
             </ul>
         </nav>
-        <nav aria-label="<?= $escaper->escapeHtmlAttr(__('Legal Menu')) ?>">
-            <h2 class="text-md leading-5 font-semibold tracking-wider uppercase">
-                <?= $escaper->escapeHtml(__('Legal')) ?>
-            </h2>
-            <ul class="mt-4">
-                <li class="mt-4">
-                    <a href="<?= $escaper->escapeUrl($block->getUrl('legal/index/view', ['url_key' => 'privacy'])) ?>"
-                       class="text-base leading-6">
-                        <?= $escaper->escapeHtml(__('Privacy')) ?>
-                    </a>
-                </li>
-                <li class="mt-4">
-                    <a href="<?= $escaper->escapeUrl($block->getUrl('legal/index/view', ['url_key' => 'conditions-generales-de-vente'])) ?>"
-                       class="text-base leading-6">
-                        <?= $escaper->escapeHtml(__('Terms of Sale')) ?>
-                    </a>
-                </li>
-                <li class="mt-4">
-                    <a href="<?= $escaper->escapeUrl($block->getUrl('legal/index/view', ['url_key' => 'mentions-legales'])) ?>"
-                       class="text-base leading-6">
-                        <?= $escaper->escapeHtml(__('Legal Notice')) ?>
-                    </a>
-                </li>
-                <li class="mt-4">
-                    <a href="<?= $escaper->escapeUrl($block->getUrl('legal/index/view', ['url_key' => 'politique-de-retour'])) ?>"
-                       class="text-base leading-6">
-                        <?= $escaper->escapeHtml(__('Return Policy')) ?>
-                    </a>
-                </li>
-            </ul>
-        </nav>
-    </div>
+    <?php endforeach; ?>
 </div>

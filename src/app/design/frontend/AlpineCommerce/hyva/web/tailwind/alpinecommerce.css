@@ -35,6 +35,11 @@
     --ease-alpine: cubic-bezier(.2, .7, .2, 1);
 }
 
+/* Hyvä's theme sets the page background to slate-50 outside any layer; the brand uses white. */
+:root:root {
+    --color-bg: #fff;
+}
+
 @layer base {
     body {
         font-stretch: 100%;
@@ -117,6 +122,140 @@
     .zoom-on-hover img {
         transition: none;
     }
+}
+
+/* Home product grid: Hyvä's product item, flattened to the brand's quiet card. */
+.home-products .product-item {
+    --card-padding: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    text-align: left;
+}
+
+.home-products .product-item-photo {
+    width: 100%;
+    margin: 0 0 --spacing(3);
+    background: var(--color-mist);
+}
+
+.home-products .product-item-photo img {
+    mix-blend-mode: multiply;
+}
+
+.home-products .product-info > * {
+    text-align: left;
+    justify-content: flex-start;
+    margin-inline: 0;
+}
+
+.home-products .product-item-link {
+    font-size: var(--text-base);
+    font-weight: 500;
+}
+
+/* Quiet card: no size grid, colour dots without a legend, compare hidden; quick add shows on hover. */
+.home-products fieldset:has([data-swatch-type="text"]),
+.home-products fieldset legend,
+.home-products [x-data="initCompareOnProductList()"],
+.home-products .product-info [class*="rating"] + div:empty {
+    display: none;
+}
+
+.home-products fieldset {
+    margin-top: --spacing(2);
+}
+
+.home-products .swatch-option[data-swatch-type="visual"] {
+    width: 18px;
+    height: 18px;
+    min-width: 0;
+    padding: 0;
+}
+
+/* Narrow screens: icon-only actions on one line under the price. */
+@media (max-width: 639px) {
+    .home-products .product-item .btn-primary > span {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .home-products .product-item .btn-primary {
+        padding-inline: --spacing(3);
+    }
+}
+
+@media (hover: hover) and (min-width: 1024px) {
+    .home-products .product-item .btn-primary {
+        opacity: 0;
+        transition: opacity .25s var(--ease-alpine);
+    }
+
+    .home-products .product-item:is(:hover, :focus-within) .btn-primary {
+        opacity: 1;
+    }
+}
+
+/* Footer: Hyvä's newsletter and store switchers set in the brand's sentence-case headings. */
+.alpine-footer :is(h2, h3, legend, .title, .uppercase.tracking-wider) {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: var(--text-base);
+    font-weight: 500;
+    font-stretch: 100%;
+}
+
+.alpine-footer form input[type="email"] {
+    width: 100%;
+    min-width: 0;
+}
+
+.alpine-footer :has(> form.subscribe),
+.alpine-footer form.subscribe {
+    width: 100%;
+    padding-right: 0;
+}
+
+.alpine-footer form:has(input[type="email"]) > div {
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 24rem;
+}
+
+.alpine-footer form:has(input[type="email"]) input[type="email"] {
+    flex: 1 1 auto;
+}
+
+.alpine-footer .form-select {
+    min-width: 13rem;
+    text-align: left;
+    white-space: nowrap;
+}
+
+/* Product label flags over listing images (AlpineCommerce_ProductLabels). */
+.product-item-flags {
+    position: absolute;
+    top: --spacing(3);
+    left: --spacing(3);
+    z-index: 1;
+}
+
+.product-item-flags .product-labels {
+    margin: 0;
+}
+
+.product-item-flags .product-label {
+    border-radius: 2px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+    font-size: var(--text-xs);
 }
 
 /* AlpineCommerce module components that are rendered by PHP (no Tailwind classes). */

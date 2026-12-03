@@ -1,0 +1,22 @@
+<?php
+/**
+ * Header icon to the store locator (AlpineCommerce_StoreLocator), next to Hyvä's account and cart icons.
+ */
+declare(strict_types=1);
+
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\LucideIcons;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+$lucideIcons = $viewModels->require(LucideIcons::class);
+?>
+<a class="btn bg-transparent border-transparent p-1"
+   href="<?= $escaper->escapeUrl($block->getUrl('store-locator')) ?>"
+   aria-label="<?= $escaper->escapeHtmlAttr(__('Our stores')) ?>"
+   title="<?= $escaper->escapeHtmlAttr(__('Our stores')) ?>">
+    <?= $lucideIcons->mapPinHtml('', 24, 24, ['aria-hidden' => 'true']) ?>
+</a>

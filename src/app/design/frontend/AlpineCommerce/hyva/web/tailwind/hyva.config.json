@@ -28,7 +28,8 @@
           "darker": "#111517"
         },
         "on-primary": "#fff",
-        "on-secondary": "#fff"
+        "on-secondary": "#fff",
+        "bg": "#fff"
       }
     }
   }
