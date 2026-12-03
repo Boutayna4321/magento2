@@ -238,6 +238,12 @@
     white-space: nowrap;
 }
 
+/* Product cards: no colour tooltip on hover (it covered the card below); a click switches the picture.
+   The product page keeps its tooltip. */
+.product-item [role="tooltip"] {
+    display: none;
+}
+
 /* Product label flags over listing images (AlpineCommerce_ProductLabels). */
 .product-item-flags {
     position: absolute;
