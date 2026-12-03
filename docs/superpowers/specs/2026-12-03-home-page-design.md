@@ -76,3 +76,19 @@ generated or fake. Every link and button must lead somewhere that works.
 - Demo content: add enough stores (StoreLocator) and blog posts for the blocks to look real,
   through a data patch in the new module so a fresh install shows the same page.
 - Broken routes found while wiring (for example blog post URLs) are fixed as part of this work.
+
+## Revision 2 (2026-12-03): brand pass
+
+Feedback on the first build: it read as a well-dressed Magento demo, not as a brand. Causes: catalog
+packshots unrelated to the mountain story, a retailer's page (tabs, ratings, add-to-cart, service row),
+Hyvä commerce chrome on every card, eight sections of equal weight, and a project name as the shop name.
+
+Decisions:
+- Storefront brand **Cordée** (the roped party of climbers); the repository stays AlpineCommerce.
+  "Neve" was rejected because a Luma product already carries that name.
+- Five moments on the home page: full-height hero with one call to action, category tiles on models (4:5),
+  one curated rail "New this winter", store pickup, journal, club band. Service row removed.
+- What's New holds a fixed winter edit of jackets, fleeces and packs in a muted palette (`CurateWinterEdit`).
+- Product cards everywhere: picture, name, price, colour dots (a click switches the picture), wishlist on the
+  picture. Size, ratings, compare and add to cart live on the product page.
+- The tabbed rail stays available as the `ShopTabs` virtual type for other pages.
