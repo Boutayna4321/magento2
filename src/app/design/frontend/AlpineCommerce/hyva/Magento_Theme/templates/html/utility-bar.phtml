@@ -1,0 +1,26 @@
+<?php
+/**
+ * Thin bar above the header: the store pickup promise (AlpineCommerce_StorePickup, free carrier).
+ */
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+?>
+<div class="bg-glacier text-white/90 text-sm">
+    <div class="container flex items-center justify-center sm:justify-between gap-4 h-9">
+        <p class="truncate">
+            <span class="sm:hidden"><?= $escaper->escapeHtml(__('Free pickup in store')) ?></span>
+            <span class="hidden sm:inline">
+                <?= $escaper->escapeHtml(__('Free pickup in store: order online, collect at your nearest shop.')) ?>
+            </span>
+        </p>
+        <a class="hidden sm:inline link-underline text-white"
+           href="<?= $escaper->escapeUrl($block->getUrl('store-locator')) ?>">
+            <?= $escaper->escapeHtml(__('Find a store')) ?>
+        </a>
+    </div>
+</div>

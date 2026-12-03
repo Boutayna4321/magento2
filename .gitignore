@@ -51,7 +51,6 @@ src/composer.json.before-autoload-fix
 
 # Local-only static-analysis / dependency artifacts (NOT for publication)
 src/phpstan.neon
-src/phpstan-baseline.neon
 src/modules-dependencies.csv
 
 # Local-only test/health-check scaffolding (NOT for publication)
@@ -66,3 +65,7 @@ docs/magento2-html/
 # Stray runtime artifacts (never commit)
 src/Magento/
 src/pub/probe_which_tree.txt
+
+# Node dependencies of Hyvä Tailwind builds
+node_modules/
+.superpowers/

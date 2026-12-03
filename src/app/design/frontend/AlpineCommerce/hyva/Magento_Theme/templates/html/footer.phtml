@@ -1,0 +1,35 @@
+<?php
+/**
+ * AlpineCommerce footer: Hyvä footer children (newsletter, links, store switchers) on a quiet mist band.
+ */
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+?>
+<?php
+$placed = ['footer-copyright', 'form.subscribe', 'footer-static-links'];
+$others = array_diff($block->getChildNames(), $placed);
+?>
+<div class="alpine-footer bg-mist text-granite">
+    <div class="container pt-16 pb-12">
+        <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.2fr_2fr_1fr]">
+            <div><?= $block->getBlockHtml('form.subscribe') ?></div>
+            <div><?= $block->getBlockHtml('footer-static-links') ?></div>
+            <div class="space-y-8">
+                <?php foreach ($others as $childName): ?>
+                    <?= $block->getBlockHtml($childName) ?>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </div>
+    <div class="border-t border-line">
+        <div class="container py-6 flex flex-col sm:flex-row gap-2 justify-between text-sm text-slate-ink">
+            <?= $block->getChildHtml('copyright') ?>
+            <span><?= $escaper->escapeHtml(__('France, Belgium, Switzerland, Germany, Spain, Italy')) ?></span>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,284 @@
+/* AlpineCommerce brand layer on top of the Hyvä default theme. */
+
+@font-face {
+    font-family: "Archivo";
+    font-style: normal;
+    font-weight: 300 700;
+    font-stretch: 100% 125%;
+    font-display: swap;
+    src: url("../fonts/archivo-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329,
+        U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Archivo";
+    font-style: normal;
+    font-weight: 300 700;
+    font-stretch: 100% 125%;
+    font-display: swap;
+    src: url("../fonts/archivo-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+        U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme {
+    --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+    --color-granite: #1c2326;
+    --color-glacier: #2f4a4e;
+    --color-mist: #eef1f0;
+    --color-slate-ink: #5e6b6e;
+    --color-line: #dde2e1;
+    --color-sale: #9b2c2c;
+    --radius-lg: 2px;
+    --radius-md: 2px;
+    --ease-alpine: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* Hyvä's theme sets the page background to slate-50 outside any layer; the brand uses white. */
+:root:root {
+    --color-bg: #fff;
+}
+
+@layer base {
+    body {
+        font-stretch: 100%;
+        color: var(--color-granite);
+    }
+
+    :where(h1, h2, h3, .heading-wide) {
+        font-stretch: 118%;
+        font-weight: 450;
+        letter-spacing: -0.015em;
+    }
+}
+
+/* Section reveal: content fades up once when it enters the viewport (see home/reveal.phtml). */
+@layer components {
+    .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity .9s var(--ease-alpine), transform .9s var(--ease-alpine);
+    }
+
+    .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+
+    .hero-rise > * {
+        opacity: 0;
+        transform: translateY(18px);
+        animation: hero-rise 1s var(--ease-alpine) forwards;
+    }
+
+    .hero-rise > :nth-child(2) { animation-delay: .15s; }
+    .hero-rise > :nth-child(3) { animation-delay: .3s; }
+
+    .hero-photo {
+        animation: hero-settle 2.4s var(--ease-alpine) forwards;
+    }
+
+    .zoom-on-hover img {
+        transition: transform .7s var(--ease-alpine);
+    }
+
+    .zoom-on-hover:hover img,
+    .zoom-on-hover:focus-visible img {
+        transform: scale(1.04);
+    }
+
+    .link-underline {
+        background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+        padding-bottom: 2px;
+        transition: background-size .3s var(--ease-alpine);
+    }
+
+    .link-underline:hover {
+        background-size: 0 1px;
+        background-position: 100% 100%;
+    }
+}
+
+@keyframes hero-rise {
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes hero-settle {
+    from { transform: scale(1.06); }
+    to { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .hero-rise > *,
+    .hero-photo {
+        opacity: 1;
+        transform: none;
+        animation: none;
+        transition: none;
+    }
+
+    .zoom-on-hover img {
+        transition: none;
+    }
+}
+
+/* Product cards on every listing (home, categories, search, related): the brand's quiet card. Picture, name,
+   price and colour dots; the card opens the product page, where size and quantity are chosen. Wishlist sits
+   on the picture. Ratings, compare, size grid and the add-to-cart button stay on the product page. */
+form.product-item {
+    --card-padding: 0;
+    position: relative;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    text-align: left;
+}
+
+form.product-item .product-item-photo {
+    width: 100%;
+    margin: 0 0 --spacing(4);
+    background: var(--color-mist);
+}
+
+form.product-item .product-item-photo img {
+    mix-blend-mode: multiply;
+}
+
+form.product-item .product-info > * {
+    text-align: left;
+    justify-content: flex-start;
+    margin-inline: 0;
+}
+
+form.product-item .product-item-link {
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--color-granite);
+}
+
+form.product-item .price-box,
+form.product-item .price-box .price {
+    font-size: var(--text-base);
+    font-weight: 400;
+}
+
+form.product-item fieldset:has([data-swatch-type="text"]),
+form.product-item fieldset legend,
+form.product-item [x-data="initCompareOnProductList()"],
+form.product-item .rating-summary,
+form.product-item .btn-primary {
+    display: none;
+}
+
+form.product-item fieldset {
+    margin-top: --spacing(2);
+}
+
+form.product-item .swatch-option[data-swatch-type="visual"] {
+    --swatch-size: 22px;
+    --swatch-px: 2px;
+    --swatch-py: 2px;
+    inline-size: var(--swatch-size);
+    block-size: var(--swatch-size);
+}
+
+/* The colour chip carries a fixed 30px inline size; fit it inside the smaller swatch. */
+form.product-item .swatch-option[data-swatch-type="visual"] > span.block {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+form.product-item [x-data="initWishlist()"] {
+    position: absolute;
+    top: --spacing(3);
+    right: --spacing(3);
+    z-index: 2;
+    background: rgb(255 255 255 / .85);
+}
+
+/* Footer: Hyvä's newsletter and store switchers set in the brand's sentence-case headings. */
+.alpine-footer :is(h2, h3, legend, .title, .uppercase.tracking-wider) {
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: var(--text-base);
+    font-weight: 500;
+    font-stretch: 100%;
+}
+
+.alpine-footer form input[type="email"] {
+    width: 100%;
+    min-width: 0;
+}
+
+.alpine-footer :has(> form.subscribe),
+.alpine-footer form.subscribe {
+    width: 100%;
+    padding-right: 0;
+}
+
+.alpine-footer form:has(input[type="email"]) > div {
+    flex-wrap: nowrap;
+    width: 100%;
+    max-width: 24rem;
+}
+
+.alpine-footer form:has(input[type="email"]) input[type="email"] {
+    flex: 1 1 auto;
+}
+
+.alpine-footer .form-select {
+    min-width: 13rem;
+    text-align: left;
+    white-space: nowrap;
+}
+
+/* Product cards: no colour tooltip on hover (it covered the card below); a click switches the picture.
+   The product page keeps its tooltip. */
+.product-item [role="tooltip"] {
+    display: none;
+}
+
+/* Product label flags over listing images (AlpineCommerce_ProductLabels). */
+.product-item-flags {
+    position: absolute;
+    top: --spacing(3);
+    left: --spacing(3);
+    z-index: 1;
+}
+
+.product-item-flags .product-labels {
+    margin: 0;
+}
+
+.product-item-flags .product-label {
+    border-radius: 2px;
+    text-transform: none;
+    letter-spacing: 0;
+    font-weight: 500;
+    font-size: var(--text-xs);
+}
+
+/* AlpineCommerce module components that are rendered by PHP (no Tailwind classes). */
+
+.product-labels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: --spacing(2);
+    margin-bottom: --spacing(3);
+}
+
+.product-label {
+    display: inline-flex;
+    align-items: center;
+    border-radius: var(--radius-full);
+    padding-inline: --spacing(3);
+    padding-block: --spacing(1);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}

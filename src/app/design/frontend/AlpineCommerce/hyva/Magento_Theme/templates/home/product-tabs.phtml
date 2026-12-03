@@ -1,0 +1,127 @@
+<?php
+/**
+ * Home product tabs (new in, best sellers, on sale) from AlpineCommerce\HomePage\ViewModel\ProductTabs.
+ * Every panel is rendered on the server with Hyvä's product item; Alpine.js only switches panels.
+ */
+declare(strict_types=1);
+
+use AlpineCommerce\HomePage\ViewModel\ProductTabs;
+use Hyva\Theme\Model\ViewModelRegistry;
+use Hyva\Theme\ViewModel\HyvaCsp;
+use Hyva\Theme\ViewModel\ProductListItem;
+use Magento\Catalog\Block\Product\ReviewRendererInterface;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+/** @var ViewModelRegistry $viewModels */
+/** @var HyvaCsp $hyvaCsp */
+/** @var ProductTabs $tabsViewModel */
+$tabsViewModel = $block->getData('view_model');
+$tabs = $tabsViewModel->getTabs(8);
+if ($tabs === []) {
+    return;
+}
+$productListItem = $viewModels->require(ProductListItem::class);
+$itemRenderer = $block->getLayout()->getBlock('product_list_item');
+$firstCode = $tabs[0]['code'];
+?>
+<script>
+    function initHomeProductTabs() {
+        return {
+            active: '<?= $escaper->escapeJs($firstCode) ?>',
+            codes: <?= /* @noEscape */ json_encode(array_column($tabs, 'code')) ?>,
+            urls: <?= /* @noEscape */ json_encode(array_combine(array_column($tabs, 'code'), array_column($tabs, 'url')), JSON_UNESCAPED_SLASHES) ?>,
+            isActive(code) {
+                return this.active === code;
+            },
+            select(code) {
+                this.active = code;
+            },
+            onKey(event) {
+                const keys = { ArrowRight: 1, ArrowLeft: -1 };
+                let index = this.codes.indexOf(this.active);
+                if (event.key in keys) {
+                    index = (index + keys[event.key] + this.codes.length) % this.codes.length;
+                } else if (event.key === 'Home') {
+                    index = 0;
+                } else if (event.key === 'End') {
+                    index = this.codes.length - 1;
+                } else {
+                    return;
+                }
+                event.preventDefault();
+                this.active = this.codes[index];
+                this.$nextTick(() => this.$root.querySelector('[data-tab="' + this.active + '"]').focus());
+            },
+            seeAllUrl() {
+                return this.urls[this.active] || '';
+            }
+        };
+    }
+    window.addEventListener('alpine:init', () => Alpine.data('initHomeProductTabs', initHomeProductTabs), { once: true });
+</script>
+<?php $hyvaCsp->registerInlineScript() ?>
+<section class="reveal home-products pb-16 md:pb-24" x-data="initHomeProductTabs" aria-labelledby="home-products-title">
+    <?php if (count($tabs) === 1): ?>
+        <div class="mb-8 flex items-end justify-between gap-6">
+            <h2 id="home-products-title" class="text-3xl md:text-4xl"><?= $escaper->escapeHtml($tabs[0]['title']) ?></h2>
+            <?php if ($tabs[0]['url']): ?>
+                <a class="link-underline mb-1 shrink-0 text-sm" href="<?= $escaper->escapeUrl($tabs[0]['url']) ?>">
+                    <?= $escaper->escapeHtml(__('Shop all')) ?>
+                </a>
+            <?php endif; ?>
+        </div>
+    <?php else: ?>
+        <h2 id="home-products-title" class="sr-only"><?= $escaper->escapeHtml(__('Featured products')) ?></h2>
+        <div class="mb-8 flex items-end justify-between gap-6 border-b border-line">
+            <div class="-mx-1 flex gap-5 overflow-x-auto" role="tablist" aria-label="<?= $escaper->escapeHtmlAttr(__('Featured products')) ?>" @keydown="onKey">
+                <?php foreach ($tabs as $tab): ?>
+                    <?php $code = $tab['code'] ?>
+                    <button type="button" role="tab" id="home-tab-<?= $escaper->escapeHtmlAttr($code) ?>" data-tab="<?= $escaper->escapeHtmlAttr($code) ?>"
+                            aria-controls="home-panel-<?= $escaper->escapeHtmlAttr($code) ?>"
+                            class="-mb-px whitespace-nowrap border-b-2 px-1 pb-3 pt-1 text-lg transition-colors focus-visible:outline-offset-[-2px]"
+                            :class="isActive('<?= $escaper->escapeHtmlAttr($escaper->escapeJs($code)) ?>') ? 'border-granite text-granite' : 'border-transparent text-slate-ink hover:text-granite'"
+                            :aria-selected="isActive('<?= $escaper->escapeHtmlAttr($escaper->escapeJs($code)) ?>')"
+                            :tabindex="isActive('<?= $escaper->escapeHtmlAttr($escaper->escapeJs($code)) ?>') ? 0 : -1"
+                            @click="select('<?= $escaper->escapeHtmlAttr($escaper->escapeJs($code)) ?>')"
+                            aria-selected="<?= $code === $firstCode ? 'true' : 'false' ?>"
+                            tabindex="<?= $code === $firstCode ? '0' : '-1' ?>">
+                        <?= $escaper->escapeHtml($tab['title']) ?>
+                    </button>
+                <?php endforeach; ?>
+            </div>
+            <a class="link-underline mb-3 shrink-0 text-sm" x-show="seeAllUrl()" x-cloak :href="seeAllUrl()"
+               href="<?= $escaper->escapeUrl($tabs[0]['url']) ?>">
+                <?= $escaper->escapeHtml(__('See all')) ?>
+            </a>
+        </div>
+    <?php endif; ?>
+    <?php foreach ($tabs as $tab): ?>
+        <?php $code = $tab['code'] ?>
+        <div id="home-panel-<?= $escaper->escapeHtmlAttr($code) ?>"
+             <?php if (count($tabs) > 1): ?>
+                 role="tabpanel" aria-labelledby="home-tab-<?= $escaper->escapeHtmlAttr($code) ?>" tabindex="0"
+             <?php endif; ?>
+             x-show="isActive('<?= $escaper->escapeHtmlAttr($escaper->escapeJs($code)) ?>')"
+             <?php if ($code !== $firstCode): ?>x-cloak<?php endif; ?>
+             class="grid grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-5">
+            <?php foreach ($tab['products'] as $product): ?>
+                <div class="flex">
+                    <?= /* @noEscape */ $itemRenderer
+                        ? $productListItem->getItemHtmlWithRenderer(
+                            $itemRenderer,
+                            $product,
+                            $block,
+                            'grid',
+                            ReviewRendererInterface::SHORT_VIEW,
+                            'category_page_grid',
+                            false
+                        )
+                        : '' ?>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    <?php endforeach; ?>
+</section>

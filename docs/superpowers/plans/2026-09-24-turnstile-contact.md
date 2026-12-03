@@ -1,7 +1,5 @@
 # Cloudflare Turnstile on Contact Us — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
-
 **Goal:** Protect the storefront Contact Us form with Cloudflare Turnstile through a new, reusable module `AlpineCommerce_Turnstile`.
 
 **Architecture:** A widget block is injected into the existing `form.additional.info` container of `contactForm` (no template override). A predispatch observer on `contact/index/post` calls a generic `FormGuard`, which uses a `Validator` backed by a `SiteVerifyClient` (the only HTTP call to Cloudflare). All settings are per store view; the secret is encrypted.
@@ -2134,7 +2132,7 @@ curl -s -D - -o /dev/null http://localhost:8080/french/contact/ | grep -i -E 'x-
 Expected: `data-language="fr"`, count `1`, `DEFAULT-STORE-NO-WIDGET`, `HIT` on the second request and `challenges.cloudflare.com` in the CSP header.
 (Use the scratchpad directory instead of `/tmp` for `fr.html` when executing.)
 
-- [ ] **Step 5: Browser scenarios (Claude in Chrome, `http://localhost:8080/french/contact/`)**
+- [ ] **Step 5: Browser scenarios (Chrome, `http://localhost:8080/french/contact/`)**
 
 1. Widget visible in French, shows success automatically (test site key). Fill name/email/comment, submit → success message, or the controller's own mail error if mail is not configured in Docker; either proves the guard let the request through.
 2. Reload before the widget finishes / remove the hidden field with devtools → inline error "Veuillez compléter la vérification de sécurité.", no submission.

@@ -1,0 +1,13 @@
+<?php
+/**
+ * AlpineCommerce copyright line.
+ */
+declare(strict_types=1);
+
+use Magento\Framework\Escaper;
+use Magento\Theme\Block\Html\Footer;
+
+/** @var Footer $block */
+/** @var Escaper $escaper */
+?>
+<small class="text-sm"><?= $escaper->escapeHtml(__('© %1 Cordée', date('Y'))) ?></small>
