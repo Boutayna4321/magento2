@@ -29,8 +29,8 @@ German, Spanish, Italian and more) with Luma sample data as the catalog.
 
 | Magento 2 practice | Where to look |
 |---|---|
-| Service contracts: `Api/` interfaces, data interfaces and repositories (17 modules) | [`StoreLocator/Api`](src/app/code/AlpineCommerce/StoreLocator/Api/StoreRepositoryInterface.php) |
-| REST API declared in `webapi.xml`, with ACL (16 modules) | [`HealthCheck/etc/webapi.xml`](src/app/code/AlpineCommerce/HealthCheck/etc/webapi.xml) |
+| Service contracts: `Api/` interfaces, data interfaces and repositories (16 modules) | [`StoreLocator/Api`](src/app/code/AlpineCommerce/StoreLocator/Api/StoreRepositoryInterface.php) |
+| REST API declared in `webapi.xml`, with ACL (15 modules) | [`Faq/etc/webapi.xml`](src/app/code/AlpineCommerce/Faq/etc/webapi.xml) |
 | Declarative schema (`db_schema.xml`) and data patches | [`HomePage/Setup/Patch/Data`](src/app/code/AlpineCommerce/HomePage/Setup/Patch/Data) |
 | Dependency injection: plugins, preferences, virtual types | [`StorePickup/etc/di.xml`](src/app/code/AlpineCommerce/StorePickup/etc/di.xml), [`HomePage/etc/di.xml`](src/app/code/AlpineCommerce/HomePage/etc/di.xml) |
 | Events and observers | [`AutoInvoice/etc/events.xml`](src/app/code/AlpineCommerce/AutoInvoice/etc/events.xml) |
@@ -185,7 +185,6 @@ All modules live in [`src/app/code/AlpineCommerce/`](src/app/code/AlpineCommerce
 | SEO | Hreflang | [HREFLANG.md](docs/modules/HREFLANG.md) | Complete |
 | Security | Turnstile | [TURNSTILE.md](docs/modules/TURNSTILE.md) | Stable |
 | Storefront | HomePage | — (home page data: product rail, store finder, journal, club) | Stable |
-| Operations | HealthCheck | — (`GET /V1/alpinecommerce/health`, `GET /V1/alpinecommerce/metrics`) | Enabled, not documented yet |
 
 **Stable**: released and in use. **Complete**: feature-complete, recently finalized.
 How the order-related modules work together: [AlpineCommerce order lifecycle](docs/modules/alpinecommerce-order-lifecycle.md).
