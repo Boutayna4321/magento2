@@ -15,7 +15,11 @@
         <referenceBlock name="page.main.title" remove="true"/>
         <referenceBlock name="breadcrumbs" remove="true"/>
         <referenceContainer name="page.top">
-            <block name="home.hero" template="Magento_Theme::home/hero.phtml"/>
+            <block name="home.hero" template="Magento_Theme::home/hero.phtml">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">AlpineCommerce\HomePage\ViewModel\WinterEdit</argument>
+                </arguments>
+            </block>
         </referenceContainer>
         <referenceContainer name="content">
             <block name="home.categories" template="Magento_Theme::home/categories.phtml" before="-">

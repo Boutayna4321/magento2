@@ -4,11 +4,15 @@
  */
 declare(strict_types=1);
 
+use AlpineCommerce\HomePage\ViewModel\ProductTabs;
 use Magento\Framework\Escaper;
 use Magento\Framework\View\Element\Template;
 
 /** @var Template $block */
 /** @var Escaper $escaper */
+/** @var ProductTabs $winterEdit same view model and limit as the rail below, so it is loaded once */
+$winterEdit = $block->getData('view_model');
+$collectionUrl = $winterEdit->getTabs(8)[0]['url'] ?? $block->getUrl('catalog/category/view', ['id' => 38]);
 $photo = $block->getViewFileUrl('images/hero.webp');
 $photoSmall = $block->getViewFileUrl('images/hero-sm.webp');
 ?>
@@ -28,7 +32,7 @@ $photoSmall = $block->getViewFileUrl('images/hero-sm.webp');
             </p>
             <div class="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
                 <a class="btn h-12 px-7 bg-white text-granite border-white hover:bg-mist"
-                   href="<?= $escaper->escapeUrl($block->getUrl('catalog/category/view', ['id' => 38])) ?>">
+                   href="<?= $escaper->escapeUrl($collectionUrl) ?>">
                     <?= $escaper->escapeHtml(__('Discover the winter collection')) ?>
                 </a>
                 <a class="link-underline text-white"

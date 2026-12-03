@@ -3,6 +3,8 @@ declare(strict_types=1);
 
 namespace AlpineCommerce\HomePage\Model\ProductSource;
 
+use Magento\Catalog\Api\CategoryRepositoryInterface;
+use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Framework\Phrase;
 use Magento\Framework\UrlInterface;
 
@@ -14,6 +16,7 @@ class CategoryProducts implements ProductSourceInterface
     public function __construct(
         private readonly ListingCollection $listingCollection,
         private readonly UrlInterface $url,
+        private readonly CategoryRepositoryInterface $categoryRepository,
         private readonly string $code,
         private readonly string $title,
         private readonly int $categoryId
@@ -30,9 +33,16 @@ class CategoryProducts implements ProductSourceInterface
         return __($this->title);
     }
 
+    /**
+     * The category's address in the current store (its URL key), or the category route when it is missing.
+     */
     public function getUrl(): string
     {
-        return $this->url->getUrl('catalog/category/view', ['id' => $this->categoryId]);
+        try {
+            return (string) $this->categoryRepository->get($this->categoryId)->getUrl();
+        } catch (NoSuchEntityException) {
+            return $this->url->getUrl('catalog/category/view', ['id' => $this->categoryId]);
+        }
     }
 
     public function getProducts(int $limit): array
