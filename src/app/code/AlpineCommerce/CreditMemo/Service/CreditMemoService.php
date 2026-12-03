@@ -7,7 +7,7 @@ use AlpineCommerce\CreditMemo\Api\CreditMemoAutomationInterface;
 use AlpineCommerce\CreditMemo\Api\Data\CreditMemoConfigInterface;
 use AlpineCommerce\CreditMemo\Api\Data\CreditMemoConfigInterfaceFactory;
 use AlpineCommerce\CreditMemo\Api\Data\CreditMemoResultInterface;
-use AlpineCommerce\CreditMemo\Model\Data\CreditMemoResult;
+use AlpineCommerce\CreditMemo\Model\Data\CreditMemoResultFactory;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Sales\Api\OrderRepositoryInterface;
@@ -32,7 +32,8 @@ class CreditMemoService implements CreditMemoAutomationInterface
         private readonly MagentoCreditmemoService $creditmemoService,
         private readonly ScopeConfigInterface $scopeConfig,
         private readonly LoggerInterface $logger,
-        private readonly CreditMemoConfigInterfaceFactory $configFactory
+        private readonly CreditMemoConfigInterfaceFactory $configFactory,
+        private readonly CreditMemoResultFactory $resultFactory
     ) {
     }
 
@@ -40,7 +41,7 @@ class CreditMemoService implements CreditMemoAutomationInterface
     {
         $order = $this->orderRepository->get($orderId);
         $storeId = (int) $order->getStoreId();
-        $result = new CreditMemoResult();
+        $result = $this->resultFactory->create();
         $result->setOrderId($orderId);
 
         if (!$this->isModuleEnabled($storeId)) {

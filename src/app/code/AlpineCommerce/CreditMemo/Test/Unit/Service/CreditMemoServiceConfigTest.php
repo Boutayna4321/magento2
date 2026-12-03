@@ -6,6 +6,11 @@ namespace AlpineCommerce\CreditMemo\Test\Unit\Service;
 use AlpineCommerce\CreditMemo\Api\Data\CreditMemoConfigInterface;
 use AlpineCommerce\CreditMemo\Api\Data\CreditMemoConfigInterfaceFactory;
 use AlpineCommerce\CreditMemo\Model\Data\CreditMemoConfig;
+use AlpineCommerce\CreditMemo\Model\Data\CreditMemoResult;
+use AlpineCommerce\CreditMemo\Model\Data\CreditMemoResultFactory;
+use Magento\Framework\Api\AttributeValueFactory;
+use Magento\Framework\Api\ExtensionAttributesFactory;
+use Magento\Sales\Model\Order;
 use AlpineCommerce\CreditMemo\Service\CreditMemoService;
 use Magento\Framework\App\Config\ScopeConfigInterface;
 use Magento\Sales\Api\OrderRepositoryInterface;
@@ -34,14 +39,36 @@ class CreditMemoServiceConfigTest extends TestCase
             ->getMock();
         $configFactory->method('create')->willReturnCallback(static fn (): CreditMemoConfig => new CreditMemoConfig());
 
+        $order = $this->createMock(Order::class);
+        $order->method('getStoreId')->willReturn(6);
+        $orders = $this->createMock(OrderRepositoryInterface::class);
+        $orders->method('get')->willReturn($order);
+        $resultFactory = $this->getMockBuilder(CreditMemoResultFactory::class)
+            ->disableOriginalConstructor()
+            ->onlyMethods(['create'])
+            ->getMock();
+        $resultFactory->method('create')->willReturnCallback(fn (): CreditMemoResult => new CreditMemoResult(
+            $this->createMock(ExtensionAttributesFactory::class),
+            $this->createMock(AttributeValueFactory::class)
+        ));
+
         return new CreditMemoService(
-            $this->createMock(OrderRepositoryInterface::class),
+            $orders,
             $this->getMockBuilder(CreditmemoFactory::class)->disableOriginalConstructor()->getMock(),
             $this->createMock(MagentoCreditmemoService::class),
             $scopeConfig,
             $this->createMock(LoggerInterface::class),
-            $configFactory
+            $configFactory,
+            $resultFactory
         );
+    }
+
+    public function testACancellationInAStoreWithoutTheModuleIsReportedAsDisabled(): void
+    {
+        $result = $this->service(['autocreditmemo/general/enabled' => '0'])->processCancellation(15);
+
+        $this->assertSame(15, $result->getOrderId());
+        $this->assertSame('disabled', $result->getStatus());
     }
 
     public function testConfigIsADataObjectWithTheStoreValues(): void

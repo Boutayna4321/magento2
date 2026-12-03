@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace AlpineCommerce\PartialInvoice\Service;
 
 use AlpineCommerce\AutoInvoice\Api\Data\InvoiceResultInterface;
-use AlpineCommerce\AutoInvoice\Model\Data\InvoiceResult;
+use AlpineCommerce\AutoInvoice\Model\Data\InvoiceResultFactory;
 use AlpineCommerce\PartialInvoice\Api\Data\PartialInvoiceConfigInterface;
 use AlpineCommerce\PartialInvoice\Api\Data\PartialInvoiceConfigInterfaceFactory;
 use AlpineCommerce\PartialInvoice\Api\PartialInvoiceInterface;
@@ -30,7 +30,8 @@ class PartialInvoiceService implements PartialInvoiceInterface
         private readonly InvoiceService $invoiceService,
         private readonly ScopeConfigInterface $scopeConfig,
         private readonly LoggerInterface $logger,
-        private readonly PartialInvoiceConfigInterfaceFactory $configFactory
+        private readonly PartialInvoiceConfigInterfaceFactory $configFactory,
+        private readonly InvoiceResultFactory $resultFactory
     ) {
     }
 
@@ -38,7 +39,7 @@ class PartialInvoiceService implements PartialInvoiceInterface
     {
         $order = $this->orderRepository->get($orderId);
         $storeId = (int) $order->getStoreId();
-        $result = new InvoiceResult();
+        $result = $this->resultFactory->create();
         $result->setOrderId($orderId);
 
         if (!$this->isModuleEnabled($storeId)) {
