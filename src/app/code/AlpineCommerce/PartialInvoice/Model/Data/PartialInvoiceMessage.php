@@ -10,7 +10,7 @@ class PartialInvoiceMessage extends AbstractExtensibleObject implements PartialI
 {
     public function getOrderId(): int
     {
-        return (int) $this->getData(self::KEY_ORDER_ID);
+        return (int) $this->_get(self::KEY_ORDER_ID);
     }
 
     public function setOrderId(int $orderId): PartialInvoiceMessageInterface
@@ -20,7 +20,7 @@ class PartialInvoiceMessage extends AbstractExtensibleObject implements PartialI
 
     public function getStoreId(): int
     {
-        return (int) $this->getData(self::KEY_STORE_ID);
+        return (int) $this->_get(self::KEY_STORE_ID);
     }
 
     public function setStoreId(int $storeId): PartialInvoiceMessageInterface
@@ -30,7 +30,7 @@ class PartialInvoiceMessage extends AbstractExtensibleObject implements PartialI
 
     public function getCreatedAt(): string
     {
-        return (string) $this->getData(self::KEY_CREATED_AT);
+        return (string) $this->_get(self::KEY_CREATED_AT);
     }
 
     public function setCreatedAt(string $createdAt): PartialInvoiceMessageInterface
@@ -40,7 +40,7 @@ class PartialInvoiceMessage extends AbstractExtensibleObject implements PartialI
 
     public function getCorrelationId(): ?string
     {
-        return $this->getData(self::KEY_CORRELATION_ID);
+        return $this->_get(self::KEY_CORRELATION_ID);
     }
 
     public function setCorrelationId(?string $correlationId): PartialInvoiceMessageInterface

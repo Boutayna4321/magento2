@@ -13,7 +13,7 @@ class RmaCreationData extends AbstractExtensibleObject implements RmaCreationDat
 {
     public function getOrderId(): ?int
     {
-        $value = $this->getData(self::KEY_ORDER_ID);
+        $value = $this->_get(self::KEY_ORDER_ID);
         return $value === null ? null : (int) $value;
     }
 
@@ -24,7 +24,7 @@ class RmaCreationData extends AbstractExtensibleObject implements RmaCreationDat
 
     public function getItems(): array
     {
-        $items = $this->getData(self::KEY_ITEMS);
+        $items = $this->_get(self::KEY_ITEMS);
         return is_array($items) ? $items : [];
     }
 
@@ -35,7 +35,7 @@ class RmaCreationData extends AbstractExtensibleObject implements RmaCreationDat
 
     public function getReason(): ?string
     {
-        return $this->getData(self::KEY_REASON);
+        return $this->_get(self::KEY_REASON);
     }
 
     public function setReason(string $reason): RmaCreationDataInterface
@@ -45,7 +45,7 @@ class RmaCreationData extends AbstractExtensibleObject implements RmaCreationDat
 
     public function getCustomerNotes(): ?string
     {
-        return $this->getData(self::KEY_CUSTOMER_NOTES);
+        return $this->_get(self::KEY_CUSTOMER_NOTES);
     }
 
     public function setCustomerNotes(string $notes): RmaCreationDataInterface

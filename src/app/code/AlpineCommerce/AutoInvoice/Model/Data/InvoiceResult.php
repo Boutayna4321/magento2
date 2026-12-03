@@ -10,7 +10,7 @@ class InvoiceResult extends AbstractExtensibleObject implements InvoiceResultInt
 {
     public function getOrderId(): ?int
     {
-        $value = $this->getData(self::KEY_ORDER_ID);
+        $value = $this->_get(self::KEY_ORDER_ID);
         return $value === null ? null : (int) $value;
     }
 
@@ -21,7 +21,7 @@ class InvoiceResult extends AbstractExtensibleObject implements InvoiceResultInt
 
     public function getInvoiceId(): ?int
     {
-        $value = $this->getData(self::KEY_INVOICE_ID);
+        $value = $this->_get(self::KEY_INVOICE_ID);
         return $value === null ? null : (int) $value;
     }
 
@@ -32,7 +32,7 @@ class InvoiceResult extends AbstractExtensibleObject implements InvoiceResultInt
 
     public function getInvoiceIncrementId(): ?string
     {
-        return $this->getData(self::KEY_INVOICE_INCREMENT_ID);
+        return $this->_get(self::KEY_INVOICE_INCREMENT_ID);
     }
 
     public function setInvoiceIncrementId(?string $incrementId): InvoiceResultInterface
@@ -42,7 +42,7 @@ class InvoiceResult extends AbstractExtensibleObject implements InvoiceResultInt
 
     public function getStatus(): ?string
     {
-        return $this->getData(self::KEY_STATUS);
+        return $this->_get(self::KEY_STATUS);
     }
 
     public function setStatus(string $status): InvoiceResultInterface
@@ -52,7 +52,7 @@ class InvoiceResult extends AbstractExtensibleObject implements InvoiceResultInt
 
     public function getMessage(): ?string
     {
-        return $this->getData(self::KEY_MESSAGE);
+        return $this->_get(self::KEY_MESSAGE);
     }
 
     public function setMessage(?string $message): InvoiceResultInterface

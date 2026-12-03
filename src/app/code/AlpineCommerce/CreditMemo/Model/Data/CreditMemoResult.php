@@ -10,7 +10,7 @@ class CreditMemoResult extends AbstractExtensibleObject implements CreditMemoRes
 {
     public function getOrderId(): ?int
     {
-        $value = $this->getData(self::KEY_ORDER_ID);
+        $value = $this->_get(self::KEY_ORDER_ID);
         return $value === null ? null : (int) $value;
     }
 
@@ -21,7 +21,7 @@ class CreditMemoResult extends AbstractExtensibleObject implements CreditMemoRes
 
     public function getCreditmemoId(): ?int
     {
-        $value = $this->getData(self::KEY_CREDITMEMO_ID);
+        $value = $this->_get(self::KEY_CREDITMEMO_ID);
         return $value === null ? null : (int) $value;
     }
 
@@ -32,7 +32,7 @@ class CreditMemoResult extends AbstractExtensibleObject implements CreditMemoRes
 
     public function getCreditmemoIncrementId(): ?string
     {
-        return $this->getData(self::KEY_CREDITMEMO_INCREMENT_ID);
+        return $this->_get(self::KEY_CREDITMEMO_INCREMENT_ID);
     }
 
     public function setCreditmemoIncrementId(?string $incrementId): CreditMemoResultInterface
@@ -42,7 +42,7 @@ class CreditMemoResult extends AbstractExtensibleObject implements CreditMemoRes
 
     public function getStatus(): ?string
     {
-        return $this->getData(self::KEY_STATUS);
+        return $this->_get(self::KEY_STATUS);
     }
 
     public function setStatus(string $status): CreditMemoResultInterface
@@ -52,7 +52,7 @@ class CreditMemoResult extends AbstractExtensibleObject implements CreditMemoRes
 
     public function getRefundedAmount(): ?float
     {
-        $value = $this->getData(self::KEY_REFUNDED_AMOUNT);
+        $value = $this->_get(self::KEY_REFUNDED_AMOUNT);
         return $value === null ? null : (float) $value;
     }
 
@@ -63,7 +63,7 @@ class CreditMemoResult extends AbstractExtensibleObject implements CreditMemoRes
 
     public function getMessage(): ?string
     {
-        return $this->getData(self::KEY_MESSAGE);
+        return $this->_get(self::KEY_MESSAGE);
     }
 
     public function setMessage(?string $message): CreditMemoResultInterface
