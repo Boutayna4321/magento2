@@ -1,7 +1,5 @@
 # Turnstile on Create Account + generic form protection — Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans (native, chosen by the user). Steps use checkbox (`- [ ]`) syntax.
-
 **Goal:** Protect Create Account with Turnstile and make every classic form protectable by configuration only (admin + DI), with no hard Hyvä dependency.
 
 **Architecture:** A generic `FormPredispatchObserver` configured per form through `virtualType`s, pluggable "keep the input" strategies, POST-only token reading, per-form failure mode in the admin.
