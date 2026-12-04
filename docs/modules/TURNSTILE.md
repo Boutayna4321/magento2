@@ -216,8 +216,3 @@ tail -f src/var/log/turnstile.log src/var/log/exception.log
   checked for fr / de / es / it; no token or secret in `turnstile.log`; cart, checkout and admin unchanged.
 - **Final review**: independent whole-module review — no critical issue; test-key answers now rejected
   in production mode, key fields protected against browser autofill.
-
----
-
-*Sources: `docs/superpowers/specs/2026-09-24-turnstile-contact-design.md`,
-`docs/superpowers/plans/2026-09-24-turnstile-contact.md`.*

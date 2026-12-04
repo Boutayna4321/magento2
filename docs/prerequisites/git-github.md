@@ -70,7 +70,7 @@ A **repository** is a folder tracked by Git. The AlpineCommerce project is
 a Git repository.
 
 ```bash
-cd /home/cartware/Desktop/magento
+cd magento2   # the folder you cloned the project into
 git status  # tells you if this folder is a Git repo
 ```
 

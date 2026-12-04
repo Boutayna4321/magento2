@@ -1,5 +1,8 @@
 # AlpineCommerce — What We Built, Why, and How
 
+> **Snapshot of 2026-09-07** (19 modules at the time). Modules added since then, such as Turnstile and HomePage,
+> are listed in the [main README](../README.md) and in [ARCHITECTURE.md](ARCHITECTURE.md).
+
 > **Objective**: Explain exactly what AlpineCommerce adds to Magento 2, why each
 > custom module exists, which Magento 2 Core concepts it extends, and how it
 > changes the standard order/customer/product flows. This is the document to

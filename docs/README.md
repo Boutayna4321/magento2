@@ -16,6 +16,7 @@ Index of all project documentation. For installation and a project overview, see
 | Document | Content |
 |---|---|
 | [PROJECT_CHARTER.md](PROJECT_CHARTER.md) | Vision, mission, specifications v1.0, major decisions |
+| [PROJECT_SUMMARY.md](PROJECT_SUMMARY.md) | What AlpineCommerce adds to Magento core, module by module (snapshot of 2026-09-07) |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture overview, modules, database, REST API, multi-store, ADR registry |
 | [ENGINEERING_GUIDE.md](ENGINEERING_GUIDE.md) | Standards, canonical module skeleton, patterns, workflow, anti-patterns, glossary |
 | [ROADMAP.md](ROADMAP.md) | Development plan and future modules |

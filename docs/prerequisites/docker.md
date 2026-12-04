@@ -172,7 +172,7 @@ docker compose ls -v
 ### 6.1 First start
 
 ```bash
-cd /home/cartware/Desktop/magento
+cd magento2   # the folder you cloned the project into
 
 # Start containers
 docker compose up -d
